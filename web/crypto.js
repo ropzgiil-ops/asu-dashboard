@@ -61,7 +61,7 @@ const AsuCrypto = (() => {
   async function loadKey() {
     const stored = sessionStorage.getItem(KEY_NAME);
     if (!stored) return null;
-    return crypto.subtle.importKey('raw', b64ToBytes(stored), 'AES-GCM', false, ['decrypt']);
+    return crypto.subtle.importKey('raw', b64ToBytes(stored), 'AES-GCM', true, ['decrypt']);
   }
 
   function isUnlocked() {

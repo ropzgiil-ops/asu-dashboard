@@ -11,29 +11,22 @@
 </head>
 <body class="asu-page admin-page">
   <div class="scene" aria-hidden="true">
-    <div class="orb orb-a"></div>
-    <div class="orb orb-b"></div>
-    <div class="orb orb-c"></div>
-    <div class="grid-plane"></div>
-    <div class="beam"></div>
+    <div class="orb orb-a"></div><div class="orb orb-b"></div><div class="orb orb-c"></div>
+    <div class="grid-plane"></div><div class="beam"></div>
   </div>
-
   <div id="toastHost" class="toast-host" aria-live="polite"></div>
 
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark"><span>А</span></div>
-        <div>
-          <div class="brand-name">АСУ<span>.ADMIN</span></div>
-          <div class="brand-sub">статистика и управление сайтом</div>
-        </div>
+        <div><div class="brand-name">АСУ<span>.ADMIN</span></div><div class="brand-sub">статистика, данные и управление</div></div>
       </div>
       <nav class="topnav" aria-label="Навигация">
         <a class="nav-link" href="/asu.html">Дашборд ↗</a>
         <a class="nav-link" href="/mobile.html">Телефон ↗</a>
       </nav>
-      <button id="adminRefreshBtn" class="glass-btn icon" type="button" title="Обновить данные"><span class="refresh-icon">↻</span></button>
+      <button id="adminRefreshBtn" class="glass-btn icon" type="button" title="Перечитать данные"><span class="refresh-icon">↻</span></button>
     </header>
 
     <main class="layout admin-layout">
@@ -41,77 +34,192 @@
         <div class="brand-mark login-mark"><span>А</span></div>
         <div class="eyebrow">АДМИНИСТРАТОР</div>
         <h1 class="grad-text">Вход в админ-панель</h1>
-        <p>Введите админ-код (по умолчанию совпадает с PIN сайта).</p>
+        <p id="adminLoginHint">Введите пароль сайта (в облаке — пароль портала АСУ).</p>
         <form id="adminLoginForm">
-          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••••" aria-label="Админ-код">
+          <input id="adminPinInput" type="password" autocomplete="current-password" placeholder="Пароль" aria-label="Пароль администратора">
           <button class="ghost-btn" type="submit">Войти →</button>
         </form>
-        <p id="adminLoginError" class="pin-error hidden">Неверный админ-код</p>
+        <p id="adminLoginError" class="pin-error hidden">Неверный пароль</p>
       </section>
 
       <div id="adminContent" class="admin-content hidden">
         <section class="panel admin-hero">
           <div class="eyebrow">АСУ / УПРАВЛЕНИЕ</div>
           <h1 class="grad-text">Админ-панель</h1>
-          <p id="adminStatusLine">Загружаю статистику…</p>
+          <p id="adminStatusLine">Загружаю данные…</p>
+          <div class="admin-badges">
+            <span id="modeBadge" class="admin-badge">—</span>
+            <span id="freshBadge" class="admin-badge">—</span>
+            <span id="keyBadge" class="admin-badge">—</span>
+          </div>
         </section>
 
-        <section class="admin-section">
+        <div class="admin-tabs" role="tablist" aria-label="Разделы админки">
+          <button class="admin-tab active" type="button" data-section="overview">Обзор</button>
+          <button class="admin-tab" type="button" data-section="data">Данные</button>
+          <button class="admin-tab" type="button" data-section="settings">Настройки</button>
+          <button class="admin-tab" type="button" data-section="security">Безопасность</button>
+          <button class="admin-tab" type="button" data-section="tools">Инструменты</button>
+          <button class="admin-tab" type="button" data-section="log">Журнал</button>
+        </div>
+
+        <!-- OVERVIEW -->
+        <section class="admin-section" data-panel="overview">
           <div class="section-head"><h2>Сводка</h2><span id="adminServerTime" class="count-badge">—</span></div>
           <div class="admin-stats">
-            <div class="stat"><div id="statRequests" class="stat-value">0</div><div class="stat-label">запросов всего</div></div>
+            <div class="stat"><div id="statRequests" class="stat-value">0</div><div class="stat-label">запросов</div></div>
             <div class="stat"><div id="statApi" class="stat-value">0</div><div class="stat-label">API-запросов</div></div>
             <div class="stat"><div id="statRefreshes" class="stat-value">0</div><div class="stat-label">обновлений</div></div>
             <div class="stat"><div id="statSessions" class="stat-value">0</div><div class="stat-label">входов на сайт</div></div>
             <div class="stat"><div id="statAdmin" class="stat-value">0</div><div class="stat-label">входов в админку</div></div>
-            <div class="stat"><div id="statAssignments" class="stat-value">0</div><div class="stat-label">заданий в данных</div></div>
+            <div class="stat"><div id="statAssignments" class="stat-value">0</div><div class="stat-label">заданий</div></div>
             <div class="stat"><div id="statGrades" class="stat-value">0</div><div class="stat-label">оценок</div></div>
-            <div class="stat"><div id="statSchedule" class="stat-value">0</div><div class="stat-label">занятий в расписании</div></div>
+            <div class="stat"><div id="statSchedule" class="stat-value">0</div><div class="stat-label">занятий</div></div>
           </div>
-        </section>
-
-        <section class="admin-section panel">
-          <div class="section-head"><h2>Посещения по страницам</h2></div>
-          <div id="adminPathChart" class="admin-chart"></div>
-          <h3 class="admin-subhead">Последние обновления данных</h3>
-          <div id="adminRefreshList" class="admin-refresh-list"></div>
-        </section>
-
-        <section class="admin-section panel">
-          <div class="section-head"><h2>Настройки сайта</h2></div>
-          <div class="admin-form">
-            <label>Заголовок <input id="cfgTitle" type="text"></label>
-            <label>Подзаголовок <input id="cfgSubtitle" type="text"></label>
-            <label>Группа <input id="cfgGroup" type="text"></label>
-            <label>Основной цвет <input id="cfgAccent" type="color"></label>
-            <label>Акцентный цвет <input id="cfgAccent2" type="color"></label>
-            <label>Обновление страницы, сек <input id="cfgPageRefresh" type="number" min="15" max="3600"></label>
-            <label>Опрос АСУ, часов <input id="cfgPollHours" type="number" min="0.1" max="24" step="0.1"></label>
-            <label class="check-row"><input id="cfgGifs" type="checkbox"> Гифки на кубе</label>
-            <label class="check-row"><input id="cfgSparkles" type="checkbox"> Светящиеся частицы</label>
-          </div>
-          <button id="saveConfigBtn" class="ghost-btn" type="button">Сохранить настройки</button>
-        </section>
-
-        <section class="admin-section panel">
-          <div class="section-head"><h2>Данные</h2></div>
           <p id="adminDataLine" class="hint">—</p>
-          <button id="forceRefreshBtn" class="ghost-btn" type="button">Запустить полное обновление →</button>
+          <div class="admin-two-col">
+            <div class="panel admin-card">
+              <h3>Посещения по страницам</h3>
+              <div id="adminPathChart" class="admin-chart"></div>
+            </div>
+            <div class="panel admin-card">
+              <h3>Задания по статусу</h3>
+              <div id="statusChart" class="admin-chart"></div>
+              <h3>Распределение оценок</h3>
+              <div id="gradeChart" class="admin-chart"></div>
+            </div>
+          </div>
+          <div class="panel admin-card">
+            <h3>Последние обновления</h3>
+            <div id="adminRefreshList" class="admin-refresh-list"></div>
+          </div>
         </section>
 
-        <section class="admin-section panel">
+        <!-- DATA -->
+        <section class="admin-section hidden" data-panel="data">
+          <div class="section-head"><h2>Просмотр данных</h2><span id="dataCount" class="count-badge">0</span></div>
+          <div class="admin-toolbar">
+            <input id="dataSearch" type="search" placeholder="Поиск по всем данным…" autocomplete="off">
+            <select id="dataCategory" aria-label="Категория данных">
+              <option value="assignments">Задания</option>
+              <option value="grades">Оценки</option>
+              <option value="attendance">Посещаемость</option>
+              <option value="schedule">Расписание</option>
+              <option value="notifications">Уведомления</option>
+            </select>
+            <button id="dataExportJson" class="ghost-btn" type="button">Экспорт JSON</button>
+            <button id="dataExportCsv" class="ghost-btn" type="button">Экспорт CSV</button>
+          </div>
+          <div id="dataList" class="admin-data-list"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="admin-section panel hidden" data-panel="settings">
+          <div class="section-head"><h2>Настройки сайта</h2></div>
+          <div class="admin-two-col">
+            <div class="admin-form">
+              <label>Заголовок <input id="cfgTitle" type="text"></label>
+              <label>Подзаголовок <input id="cfgSubtitle" type="text"></label>
+              <label>Группа <input id="cfgGroup" type="text"></label>
+              <label>Основной цвет <input id="cfgAccent" type="color"></label>
+              <label>Акцентный цвет <input id="cfgAccent2" type="color"></label>
+              <label>Обновление страницы, сек <input id="cfgPageRefresh" type="number" min="15" max="3600"></label>
+              <label>Опрос АСУ, часов <input id="cfgPollHours" type="number" min="0.1" max="24" step="0.1"></label>
+              <label class="check-row"><input id="cfgGifs" type="checkbox"> Гифки на кубе</label>
+              <label class="check-row"><input id="cfgSparkles" type="checkbox"> Светящиеся частицы</label>
+            </div>
+            <div class="admin-card">
+              <h3>Предпросмотр</h3>
+              <div id="configPreview" class="config-preview"></div>
+              <div class="admin-actions">
+                <button id="saveConfigBtn" class="ghost-btn" type="button">Сохранить</button>
+                <button id="downloadConfigBtn" class="ghost-btn" type="button">Скачать settings.json</button>
+                <button id="copyConfigBtn" class="ghost-btn" type="button">Копировать JSON</button>
+              </div>
+              <p id="configNote" class="hint small">—</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECURITY -->
+        <section class="admin-section panel hidden" data-panel="security">
           <div class="section-head"><h2>Безопасность</h2></div>
-          <div class="admin-form">
-            <label>Новый PIN сайта (8 цифр) <input id="newSitePin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
-            <button id="changePinBtn" class="ghost-btn" type="button">Сменить PIN сайта</button>
-            <label>Новый админ-код (8 цифр) <input id="newAdminPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
-            <button id="changeAdminPinBtn" class="ghost-btn" type="button">Сменить админ-код</button>
+          <div class="admin-two-col">
+            <div class="admin-card">
+              <h3>Проверка доступа</h3>
+              <p class="hint small">Проверяет, что текущий ключ действительно открывает опубликованный снимок.</p>
+              <button id="verifyKeyBtn" class="ghost-btn" type="button">Проверить ключ</button>
+              <p id="verifyKeyResult" class="hint small">—</p>
+            </div>
+            <div class="admin-card">
+              <h3>Генератор хэша PIN</h3>
+              <p class="hint small">Для старой локальной схемы «asu-pin-v1».</p>
+              <div class="inline-form">
+                <input id="pinHashInput" type="text" inputmode="numeric" placeholder="8 цифр">
+                <button id="pinHashBtn" class="ghost-btn" type="button">Посчитать</button>
+              </div>
+              <code id="pinHashResult" class="hash-output">—</code>
+            </div>
           </div>
+          <div class="panel admin-card">
+            <h3>Управление сессиями (локальный сервер)</h3>
+            <div class="admin-form">
+              <label>Новый PIN сайта <input id="newSitePin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
+              <button id="changePinBtn" class="ghost-btn" type="button">Сменить PIN сайта</button>
+              <label>Новый админ-код <input id="newAdminPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
+              <button id="changeAdminPinBtn" class="ghost-btn" type="button">Сменить админ-код</button>
+            </div>
+            <div class="admin-actions">
+              <button id="clearSessionsBtn" class="ghost-btn" type="button">Сбросить сессии</button>
+              <button id="adminLogoutBtn" class="ghost-btn" type="button">Выйти из админки</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- TOOLS -->
+        <section class="admin-section panel hidden" data-panel="tools">
+          <div class="section-head"><h2>Инструменты</h2></div>
+          <div class="tool-grid">
+            <div class="tool-card">
+              <h3>Проверка целостности</h3>
+              <p class="hint small">Проверяет структуру снимка и давность данных.</p>
+              <button id="integrityBtn" class="ghost-btn" type="button">Проверить</button>
+              <div id="integrityResult" class="check-list"></div>
+            </div>
+            <div class="tool-card">
+              <h3>Экспорт данных</h3>
+              <p class="hint small">Расшифрованный снимок или зашифрованный файл.</p>
+              <div class="admin-actions">
+                <button id="exportPlainBtn" class="ghost-btn" type="button">Расшифрованный JSON</button>
+                <button id="exportEncBtn" class="ghost-btn" type="button">Зашифрованный bundle</button>
+              </div>
+            </div>
+            <div class="tool-card">
+              <h3>Открыть внешний bundle</h3>
+              <p class="hint small">Проверить другой зашифрованный файл текущим паролем.</p>
+              <input id="bundleFile" type="file" accept=".json,application/json">
+              <div id="bundleFileResult" class="hint small">—</div>
+            </div>
+            <div class="tool-card">
+              <h3>Ссылки и кэш</h3>
+              <div class="admin-actions">
+                <button id="copyLinksBtn" class="ghost-btn" type="button">Копировать ссылки</button>
+                <button id="forceRefreshBtn" class="ghost-btn" type="button">Полное обновление</button>
+                <button id="clearLocalBtn" class="ghost-btn" type="button">Очистить локальный кэш</button>
+              </div>
+              <div id="linkBox" class="link-box">—</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOG -->
+        <section class="admin-section panel hidden" data-panel="log">
+          <div class="section-head"><h2>Журнал действий</h2><span id="logCount" class="count-badge">0</span></div>
           <div class="admin-actions">
-            <button id="clearSessionsBtn" class="ghost-btn" type="button">Сбросить все сессии</button>
-            <button id="adminLogoutBtn" class="ghost-btn" type="button">Выйти из админки</button>
+            <button id="logExportBtn" class="ghost-btn" type="button">Экспорт журнала</button>
+            <button id="logClearBtn" class="ghost-btn" type="button">Очистить журнал</button>
           </div>
-          <p class="hint small">После смены PIN сайта все посетители должны ввести новый код. Сессии живут только до закрытия вкладки.</p>
+          <div id="logList" class="log-list"></div>
         </section>
       </div>
     </main>

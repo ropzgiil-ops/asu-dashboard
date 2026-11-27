@@ -10,6 +10,10 @@
   <link rel="stylesheet" href="/mobile.css">
 </head>
 <body class="asu-page mobile-page">
+  <div class="rotate-hint" aria-hidden="true">
+    <div><i>▯</i><strong>Поверните телефон вертикально</strong><span>Версия настроена только под портретный экран</span></div>
+  </div>
+
   <div class="scene" aria-hidden="true">
     <div class="orb orb-a"></div>
     <div class="orb orb-b"></div>
@@ -101,13 +105,13 @@
           <div class="side-tasks" id="sideImportant"></div>
         </section>
 
-        <section class="side-block compact">
+        <section class="side-block compact mobile-secondary">
           <div class="side-title">ГРУППА</div>
           <div class="group-chip">2.510-2</div>
           <p class="hint small">Показываю только вашу группу — в любой записи: 2.510-2, 25102, 2 510 2.</p>
         </section>
 
-        <section class="side-block compact">
+        <section class="side-block compact mobile-secondary">
           <div class="side-title">ПОДСКАЗКА</div>
           <p class="hint">Данные берутся из АСУ каждые 5 часов. Кнопка ↻ запускает обновление вручную.</p>
           <p class="hint small hotkey-hint"><kbd>1</kbd>–<kbd>4</kbd> вкладки · <kbd>/</kbd> поиск · <kbd>R</kbd> обновить</p>
@@ -122,6 +126,7 @@
             <p>Только данные портала: <b>задания</b> со сроками, <b>оценки</b> из ведомостей, <b>посещения</b> и уведомления. Всё — для группы <b>2.510-2</b>.</p>
             <div class="hero-actions">
               <a class="ghost-btn" href="https://portal.edu.asu.ru" target="_blank" rel="noopener">Открыть портал ↗</a>
+              <a class="ghost-btn" href="/asu.html">Полная версия ↗</a>
               <span id="lastSync" class="sync-label">синхронизация…</span>
             </div>
           </div>

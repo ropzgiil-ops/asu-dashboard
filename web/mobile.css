@@ -1,120 +1,703 @@
-/* Mobile companion for the ASU dashboard. Loaded after styles.css. */
-:root { --mobile-nav-h: 66px; }
+/* Portrait-only mobile layout. Loaded after styles.css. */
+
+:root {
+  --mobile-nav-h: 64px;
+  --mobile-pad: 10px;
+  --mobile-radius: 16px;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.mobile-page {
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mobile-page button,
+.mobile-page a {
+  touch-action: manipulation;
+}
+
+/* Everything inside a column flex container must be allowed to shrink.
+   Without this, min-content of the hero/cards stretches .content far beyond
+   the viewport and the right side of the page is simply cut off. */
+.mobile-page .app-shell,
+.mobile-page .topbar,
+.mobile-page .layout,
+.mobile-page .side,
+.mobile-page .content,
+.mobile-page .hero,
+.mobile-page .hero-copy,
+.mobile-page .hero-visual,
+.mobile-page .section-head,
+.mobile-page .asu-tabs,
+.mobile-page .asu-panel,
+.mobile-page .asu-toolbar,
+.mobile-page .search-box,
+.mobile-page .filter-chips,
+.mobile-page .asu-group,
+.mobile-page .asu-list,
+.mobile-page .asu-card,
+.mobile-page .grade-card,
+.mobile-page .grade-grid,
+.mobile-page .attendance-list,
+.mobile-page .attendance-row,
+.mobile-page .schedule-list,
+.mobile-page .asu-abs-list,
+.mobile-page .asu-notif,
+.mobile-page .toast-host {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
 
 .mobile-page .app-shell {
-  padding: 10px 12px calc(var(--mobile-nav-h) + 22px + env(safe-area-inset-bottom));
+  padding: var(--mobile-pad) var(--mobile-pad)
+    calc(var(--mobile-nav-h) + 24px + env(safe-area-inset-bottom));
 }
 
-.mobile-page .topbar { padding: 10px 12px; gap: 8px; border-radius: 16px; }
-.mobile-page .brand-mark { width: 38px; height: 38px; border-radius: 12px; font-size: 20px; }
-.mobile-page .brand-name { font-size: 14px; }
-.mobile-page .brand-sub { display: none; }
-.mobile-page .topnav { order: 3; width: 100%; justify-content: flex-end; }
-.mobile-page .topnav .nav-link:not(.mobile-full-link) { display: none; }
-.mobile-page .mobile-full-link { font-size: 11px; padding: 6px 11px; }
-.mobile-page .header-actions { margin-left: auto; gap: 6px; }
-.mobile-page .glass-btn.icon { width: 36px; height: 36px; font-size: 17px; }
-.mobile-page .status-pill { font-size: 10px; padding: 7px 10px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+/* ---------- top bar ---------- */
+.mobile-page .topbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--mobile-radius);
+}
 
-.mobile-page .layout { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
-.mobile-page .side { position: static; display: block; padding: 14px; }
-.mobile-page .side-block { margin-bottom: 14px; }
-.mobile-page .side-block:last-child { margin-bottom: 0; }
-.mobile-page .side-block.compact { padding-top: 12px; }
-.mobile-page .side-title { margin-bottom: 8px; }
-.mobile-page .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.mobile-page .stat { padding: 10px 7px; border-radius: 12px; }
-.mobile-page .stat-value { font-size: 20px; }
-.mobile-page .stat-label { font-size: 9px; }
-.mobile-page .side-ring-wrap { display: flex; align-items: center; gap: 14px; text-align: left; }
-.mobile-page .ring-sm { width: 88px; height: 88px; }
-.mobile-page .ring-sm .ring-center span { font-size: 19px; }
-.mobile-page .hint, .mobile-page .hint.small { font-size: 11px; }
-.mobile-page .side-tasks { grid-template-columns: 1fr; }
+.mobile-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
 
-.mobile-page .hero { padding: 18px 16px; grid-template-columns: 1fr; gap: 8px; border-radius: 18px; }
-.mobile-page .hero h1 { font-size: 26px; margin: 10px 0; }
-.mobile-page .hero p { font-size: 12px; line-height: 1.6; }
-.mobile-page .hero-actions { margin-top: 14px; gap: 10px; }
-.mobile-page .ghost-btn { padding: 9px 13px; font-size: 12px; }
-.mobile-page .hero-visual { min-height: 170px; }
-.mobile-page .hero::before { width: 240px; height: 240px; }
+.mobile-page .brand-mark {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  border-radius: 11px;
+  font-size: 19px;
+}
 
-.mobile-page .section-head { margin: 18px 2px 10px; }
-.mobile-page .section-head h2 { font-size: 19px; }
-.mobile-page .asu-tabs { flex-wrap: nowrap; overflow-x: auto; padding: 5px; scrollbar-width: none; }
-.mobile-page .asu-tabs::-webkit-scrollbar { display: none; }
-.mobile-page .asu-tab { white-space: nowrap; padding: 9px 12px; font-size: 12px; }
-.mobile-page .tab-indicator { display: none; }
-.mobile-page .asu-tab.active { background: linear-gradient(135deg, rgba(139,92,246,.72), rgba(236,72,153,.42)); box-shadow: 0 8px 20px rgba(139,92,246,.28); }
+.mobile-page .brand > div:last-child {
+  min-width: 0;
+  overflow: hidden;
+}
 
-.mobile-page .urgent-strip { padding: 12px; gap: 10px; margin-bottom: 12px; }
-.mobile-page .urgent-copy b { font-size: 12px; }
-.mobile-page .urgent-copy span { font-size: 10px; }
-.mobile-page .urgent-action { padding: 7px 10px; font-size: 10px; }
+.mobile-page .brand-name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-.mobile-page .asu-toolbar { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 14px; }
-.mobile-page .search-box { width: 100%; min-width: 0; }
-.mobile-page .filter-chips, .mobile-page .semester-tabs, .mobile-page .day-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
-.mobile-page .filter-chips::-webkit-scrollbar, .mobile-page .semester-tabs::-webkit-scrollbar, .mobile-page .day-tabs::-webkit-scrollbar { display: none; }
-.mobile-page .chip, .mobile-page .semester-tab, .mobile-page .day-tab { white-space: nowrap; }
-.mobile-page .asu-group { margin-bottom: 18px; }
-.mobile-page .asu-group-title { font-size: 9px; margin-left: 2px; }
-.mobile-page .asu-list { gap: 10px; }
+.mobile-page .brand-sub,
+.mobile-page .topnav {
+  display: none;
+}
 
-.mobile-page .asu-card, .mobile-page .attendance-row, .mobile-page .asu-notif { padding: 14px; border-radius: 15px; }
-.mobile-page .task-title { font-size: 15px; }
-.mobile-page .msg-snippet { font-size: 11px; }
-.mobile-page .card-actions { gap: 8px; }
-.mobile-page .grade-grid { grid-template-columns: 1fr; gap: 10px; }
-.mobile-page .grade-head { padding: 14px 14px 10px; }
-.mobile-page .grade-meta { padding: 0 14px 12px; }
-.mobile-page .grade-body { padding: 0 14px; }
-.mobile-page .grade-card.is-open .grade-body { padding: 12px 14px 16px; }
-.mobile-page .ring-md { width: 66px; height: 66px; }
-.mobile-page .ring-md .ring-center span { font-size: 15px; }
-.mobile-page .semester-stats { grid-template-columns: 1fr 1fr; }
-.mobile-page .semester-stat b { font-size: 17px; }
+.mobile-page .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
 
-.mobile-page .attendance-hero { padding: 14px; gap: 14px; }
-.mobile-page .ring-lg { width: 118px; height: 118px; }
-.mobile-page .ring-lg .ring-center span { font-size: 28px; }
-.mobile-page .attendance-hero-title { font-size: 16px; }
-.mobile-page .attendance-course-head { margin: 16px 0 4px; padding: 11px 12px; }
-.mobile-page .course-head-text { font-size: 16px; }
-.mobile-page .mark-dot { min-width: 24px; height: 22px; padding: 0 6px; font-size: 9px; }
-.mobile-page .notif-day-head { margin-top: 12px; }
-.mobile-page .schedule-item { grid-template-columns: 52px 12px minmax(0, 1fr); gap: 6px; }
-.mobile-page .schedule-time { padding-top: 10px; }
-.mobile-page .schedule-time b { font-size: 12px; }
-.mobile-page .schedule-card { padding: 11px 12px; }
-.mobile-page .schedule-subject { font-size: 13px; }
+.mobile-page .glass-btn.icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  font-size: 19px;
+}
 
-.mobile-page .sparkles, .mobile-page .cursor-glow, .mobile-page .grid-plane { display: none; }
-.mobile-page .orb { filter: blur(55px); opacity: .35; }
+.mobile-page .status-pill {
+  font-size: 10px;
+  padding: 8px 10px;
+  max-width: 52vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- compact summary ---------- */
+.mobile-page .layout {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.mobile-page .side {
+  display: block;
+  padding: 13px 12px;
+  border-radius: var(--mobile-radius);
+}
+
+.mobile-page .side-block {
+  margin-bottom: 12px;
+}
+
+.mobile-page .side-block:last-child {
+  margin-bottom: 0;
+}
+
+.mobile-page .side-title {
+  margin-bottom: 8px;
+  font-size: 10px;
+  letter-spacing: .12em;
+}
+
+.mobile-page .stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.mobile-page .stat {
+  padding: 11px 10px;
+  border-radius: 12px;
+  min-height: 62px;
+}
+
+.mobile-page .stat-value {
+  font-size: 23px;
+  line-height: 1.1;
+}
+
+.mobile-page .stat-label {
+  font-size: 10px;
+}
+
+.mobile-page .side-ring-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+}
+
+.mobile-page .ring-sm {
+  width: 74px;
+  height: 74px;
+  flex: 0 0 74px;
+}
+
+.mobile-page .ring-sm .ring-center span {
+  font-size: 18px;
+}
+
+.mobile-page .hint,
+.mobile-page .hint.small {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mobile-page .side-tasks {
+  grid-template-columns: 1fr;
+  gap: 6px;
+}
+
+/* Group / hint blocks duplicate what is already in the header and tabs. */
+.mobile-page .side-block.mobile-secondary {
+  display: none;
+}
+
+/* ---------- hero: compact, no cube on phones ---------- */
+.mobile-page .hero {
+  display: block;
+  padding: 14px 14px 12px;
+  border-radius: var(--mobile-radius);
+  overflow: hidden;
+}
+
+.mobile-page .hero-visual,
+.mobile-page .hero-copy > p {
+  display: none !important;
+}
+
+.mobile-page .hero .eyebrow {
+  font-size: 9px;
+}
+
+.mobile-page .hero h1 {
+  font-size: 20px;
+  line-height: 1.3;
+  margin: 6px 0 10px;
+}
+
+.mobile-page .hero h1 br {
+  display: none;
+}
+
+.mobile-page .hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 0;
+  flex-wrap: wrap;
+}
+
+.mobile-page .ghost-btn {
+  padding: 9px 12px;
+  font-size: 12px;
+  min-height: 40px;
+}
+
+.mobile-page .sync-label {
+  font-size: 10px;
+}
+
+/* ---------- sections and tabs ---------- */
+.mobile-page .section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 8px 2px 2px;
+}
+
+.mobile-page .section-head h2 {
+  font-size: 18px;
+}
+
+.mobile-page .count-badge {
+  font-size: 10px;
+  padding: 6px 8px;
+  white-space: nowrap;
+}
+
+.mobile-page .asu-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 5px;
+  border-radius: 13px;
+  scrollbar-width: none;
+}
+
+.mobile-page .asu-tabs::-webkit-scrollbar,
+.mobile-page .filter-chips::-webkit-scrollbar,
+.mobile-page .semester-tabs::-webkit-scrollbar,
+.mobile-page .day-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-page .asu-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding: 10px 12px;
+  font-size: 12px;
+  min-height: 40px;
+}
+
+.mobile-page .tab-indicator {
+  display: none;
+}
+
+.mobile-page .asu-tab.active {
+  background: linear-gradient(135deg, rgba(139,92,246,.72), rgba(236,72,153,.42));
+  box-shadow: 0 8px 20px rgba(139,92,246,.28);
+}
+
+.mobile-page .filter-chips,
+.mobile-page .semester-tabs,
+.mobile-page .day-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.mobile-page .chip,
+.mobile-page .semester-tab,
+.mobile-page .day-tab {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  min-height: 36px;
+}
+
+.mobile-page .asu-toolbar {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.mobile-page .search-box {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+}
+
+.mobile-page .search-box input {
+  min-width: 0;
+  width: 100%;
+  font-size: 14px;
+}
+
+.mobile-page .asu-group {
+  margin-bottom: 16px;
+}
+
+.mobile-page .asu-group-title {
+  font-size: 10px;
+  margin-left: 2px;
+}
+
+.mobile-page .asu-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+/* ---------- cards and text: never overflow horizontally ---------- */
+.mobile-page .asu-card,
+.mobile-page .attendance-row,
+.mobile-page .asu-notif,
+.mobile-page .grade-card {
+  padding: 13px;
+  border-radius: 14px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.mobile-page .task-title,
+.mobile-page .msg-subject,
+.mobile-page .course-head-text,
+.mobile-page .schedule-subject,
+.mobile-page .grade-card h3 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.mobile-page .task-title {
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.mobile-page .msg-snippet {
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.mobile-page .msg-meta,
+.mobile-page .card-head,
+.mobile-page .card-actions,
+.mobile-page .attendance-row-head,
+.mobile-page .attendance-row-meta,
+.mobile-page .asu-notif-top {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  gap: 6px;
+}
+
+.mobile-page .card-actions {
+  gap: 8px;
+}
+
+.mobile-page .open-btn {
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.mobile-page .urgent-strip {
+  padding: 11px;
+  gap: 8px;
+  margin: 8px 0 12px;
+  flex-wrap: wrap;
+}
+
+.mobile-page .urgent-copy b {
+  font-size: 12px;
+}
+
+.mobile-page .urgent-copy span {
+  font-size: 10px;
+}
+
+.mobile-page .urgent-action {
+  padding: 8px 10px;
+  font-size: 10px;
+  min-height: 36px;
+}
+
+/* ---------- grades ---------- */
+.mobile-page .grade-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.mobile-page .grade-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+}
+
+.mobile-page .grade-left {
+  min-width: 0;
+}
+
+.mobile-page .grade-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mobile-page .grade-head,
+.mobile-page .grade-meta,
+.mobile-page .grade-body,
+.mobile-page .grade-card.is-open .grade-body {
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+.mobile-page .ring-md {
+  width: 58px;
+  height: 58px;
+  flex: 0 0 58px;
+}
+
+.mobile-page .ring-md .ring-center span {
+  font-size: 14px;
+}
+
+.mobile-page .semester-stats {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mobile-page .semester-stat b {
+  font-size: 17px;
+}
+
+.mobile-page .category-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* ---------- attendance ---------- */
+.mobile-page .attendance-hero {
+  padding: 13px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.mobile-page .ring-lg {
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+}
+
+.mobile-page .ring-lg .ring-center span {
+  font-size: 26px;
+}
+
+.mobile-page .attendance-hero-title {
+  font-size: 16px;
+}
+
+.mobile-page .attendance-course-head {
+  margin: 14px 0 4px;
+  padding: 10px 11px;
+}
+
+.mobile-page .attendance-course-head h3,
+.mobile-page .attendance-course-head b {
+  overflow-wrap: anywhere;
+}
+
+.mobile-page .mark-row,
+.mobile-page .attendance-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.mobile-page .mark-dot {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  font-size: 9px;
+}
+
+.mobile-page .notif-day-head {
+  margin-top: 12px;
+}
+
+/* ---------- schedule ---------- */
+.mobile-page .schedule-item {
+  display: grid;
+  grid-template-columns: 46px 10px minmax(0, 1fr);
+  gap: 6px;
+  min-width: 0;
+}
+
+.mobile-page .schedule-time {
+  padding-top: 9px;
+}
+
+.mobile-page .schedule-time b {
+  font-size: 11px;
+}
+
+.mobile-page .schedule-card {
+  padding: 11px;
+  min-width: 0;
+}
+
+.mobile-page .schedule-subject {
+  font-size: 13px;
+}
+
+/* ---------- effects / overlays ---------- */
+.mobile-page .sparkles,
+.mobile-page .cursor-glow,
+.mobile-page .grid-plane,
+.mobile-page .beam {
+  display: none;
+}
+
+.mobile-page .orb {
+  filter: blur(60px);
+  opacity: .28;
+}
 
 .mobile-page .toast-host {
-  left: 12px; right: 12px; bottom: calc(var(--mobile-nav-h) + 10px + env(safe-area-inset-bottom));
+  left: 10px;
+  right: 10px;
+  bottom: calc(var(--mobile-nav-h) + 10px + env(safe-area-inset-bottom));
 }
-.mobile-page .toast { min-width: 0; max-width: none; }
+
+.mobile-page .toast {
+  min-width: 0;
+  max-width: none;
+}
 
 .mobile-nav {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
-  padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-  background: linear-gradient(180deg, rgba(22,11,44,.94), rgba(10,6,22,.98));
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  min-height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(22,11,44,.96), rgba(10,6,22,.99));
   border-top: 1px solid var(--stroke-hi);
   backdrop-filter: blur(18px);
   box-shadow: 0 -12px 34px rgba(7,3,18,.6);
 }
+
 .mobile-tab {
-  border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer;
-  display: grid; place-items: center; gap: 2px; padding: 6px 2px; border-radius: 12px;
-  font-size: 9px; font-weight: 700; transition: all .3s var(--ease);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  padding: 5px 1px;
+  min-height: 50px;
+  border-radius: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.1;
+  transition: all .3s var(--ease);
 }
-.mobile-tab span { font-size: 16px; line-height: 1; }
-.mobile-tab:hover, .mobile-tab.active { color: #fff; }
+
+.mobile-tab span {
+  font-size: 18px;
+  line-height: 1;
+}
+
 .mobile-tab.active {
-  background: linear-gradient(135deg, rgba(139,92,246,.45), rgba(236,72,153,.25));
-  border-color: var(--stroke-hi); box-shadow: 0 0 18px rgba(168,85,247,.25);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(139,92,246,.5), rgba(236,72,153,.28));
+  border-color: var(--stroke-hi);
+  box-shadow: 0 0 18px rgba(168,85,247,.25);
+}
+
+/* The dashboard is intentionally portrait-only. */
+.rotate-hint {
+  display: none;
+}
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .rotate-hint {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    background: rgba(8,4,18,.97);
+    backdrop-filter: blur(12px);
+  }
+
+  .rotate-hint div {
+    display: grid;
+    gap: 10px;
+    place-items: center;
+  }
+
+  .rotate-hint strong {
+    font-size: 22px;
+  }
+
+  .rotate-hint span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .rotate-hint i {
+    font-style: normal;
+    font-size: 54px;
+    animation: rotate-device 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes rotate-device {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+@media (max-width: 360px) {
+  :root { --mobile-pad: 7px; }
+  .mobile-page .stat { padding: 9px 8px; }
+  .mobile-page .stat-value { font-size: 20px; }
+  .mobile-page .brand-name { font-size: 12px; }
+  .mobile-page .status-pill { max-width: 46vw; font-size: 9px; }
+  .mobile-page .asu-tab { padding: 9px 10px; font-size: 11px; }
+  .mobile-page .mobile-tab { font-size: 8px; }
+  .mobile-page .mobile-tab span { font-size: 16px; }
+  .mobile-page .ring-sm { width: 64px; height: 64px; flex-basis: 64px; }
+  .mobile-page .ring-lg { width: 92px; height: 92px; flex-basis: 92px; }
+  .mobile-page .schedule-item { grid-template-columns: 42px 8px minmax(0, 1fr); }
+}
+
+@media (min-width: 520px) {
+  .mobile-page .app-shell { max-width: 520px; margin: 0 auto; }
+  .mobile-nav { left: 50%; right: auto; width: 520px; transform: translateX(-50%); }
 }
