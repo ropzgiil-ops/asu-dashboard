@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   update:
-    runs-on: windows-latest
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,10 +33,33 @@ jobs:
           LK_LOGIN: ${{ secrets.LK_LOGIN }}
           LK_PASSWORD: ${{ secrets.LK_PASSWORD }}
           ASU_CLOUD: '1'
-          ASU_OUTPUT: ${{ github.workspace }}\data\asu.json
+          ASU_OUTPUT: ${{ github.workspace }}/data/asu.json
         run: |
           if (-not $env:ASU_LOGIN -or -not $env:ASU_PASSWORD) { throw 'ASU_LOGIN / ASU_PASSWORD secrets are missing' }
-          ./asu.ps1 -Once
+          $ok = $false
+          for ($i = 1; $i -le 3 -and -not $ok; $i++) {
+            Write-Host "Scrape attempt $i"
+            ./asu.ps1 -Once
+            if (Test-Path $env:ASU_OUTPUT) {
+              $data = Get-Content $env:ASU_OUTPUT -Raw | ConvertFrom-Json
+              if ($data.connected -and @($data.assignments).Count -gt 10) { $ok = $true }
+            }
+            if (-not $ok -and $i -lt 3) { Start-Sleep -Seconds 45 }
+          }
+          if (-not $ok) { Write-Host 'Live scrape failed, will use encrypted snapshot' }
+
+      - name: Restore last good snapshot if needed
+        shell: pwsh
+        env:
+          SITE_PASSWORD: ${{ secrets.ASU_PASSWORD }}
+          ASU_OUTPUT: ${{ github.workspace }}/data/asu.json
+        run: |
+          $good = $false
+          if (Test-Path $env:ASU_OUTPUT) {
+            $data = Get-Content $env:ASU_OUTPUT -Raw | ConvertFrom-Json
+            if ($data.connected -and @($data.assignments).Count -gt 10) { $good = $true }
+          }
+          if (-not $good) { python restore_seed.py }
 
       - name: Build encrypted static site
         env:
