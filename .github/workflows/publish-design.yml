@@ -59,6 +59,20 @@ jobs:
             git push origin HEAD:main
           fi
 
+      # Если live-данных нет, восстановить зашифрованный снимок, иначе бандл будет пустым
+      - name: Restore last good snapshot if needed
+        shell: pwsh
+        env:
+          SITE_PASSWORD: \${{ secrets.ASU_PASSWORD }}
+          ASU_OUTPUT: \${{ github.workspace }}/data/asu.json
+        run: |
+          $good = $false
+          if (Test-Path $env:ASU_OUTPUT) {
+            $data = Get-Content $env:ASU_OUTPUT -Raw | ConvertFrom-Json
+            if ($data.connected -and @($data.assignments).Count -gt 10) { $good = $true }
+          }
+          if (-not $good) { python restore_seed.py }
+
       # Собираем статический бандл в ./site
       - name: Build cloud bundle
         env:
