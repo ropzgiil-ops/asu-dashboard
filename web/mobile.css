@@ -1,0 +1,120 @@
+/* Mobile companion for the ASU dashboard. Loaded after styles.css. */
+:root { --mobile-nav-h: 66px; }
+
+.mobile-page .app-shell {
+  padding: 10px 12px calc(var(--mobile-nav-h) + 22px + env(safe-area-inset-bottom));
+}
+
+.mobile-page .topbar { padding: 10px 12px; gap: 8px; border-radius: 16px; }
+.mobile-page .brand-mark { width: 38px; height: 38px; border-radius: 12px; font-size: 20px; }
+.mobile-page .brand-name { font-size: 14px; }
+.mobile-page .brand-sub { display: none; }
+.mobile-page .topnav { order: 3; width: 100%; justify-content: flex-end; }
+.mobile-page .topnav .nav-link:not(.mobile-full-link) { display: none; }
+.mobile-page .mobile-full-link { font-size: 11px; padding: 6px 11px; }
+.mobile-page .header-actions { margin-left: auto; gap: 6px; }
+.mobile-page .glass-btn.icon { width: 36px; height: 36px; font-size: 17px; }
+.mobile-page .status-pill { font-size: 10px; padding: 7px 10px; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; }
+
+.mobile-page .layout { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+.mobile-page .side { position: static; display: block; padding: 14px; }
+.mobile-page .side-block { margin-bottom: 14px; }
+.mobile-page .side-block:last-child { margin-bottom: 0; }
+.mobile-page .side-block.compact { padding-top: 12px; }
+.mobile-page .side-title { margin-bottom: 8px; }
+.mobile-page .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.mobile-page .stat { padding: 10px 7px; border-radius: 12px; }
+.mobile-page .stat-value { font-size: 20px; }
+.mobile-page .stat-label { font-size: 9px; }
+.mobile-page .side-ring-wrap { display: flex; align-items: center; gap: 14px; text-align: left; }
+.mobile-page .ring-sm { width: 88px; height: 88px; }
+.mobile-page .ring-sm .ring-center span { font-size: 19px; }
+.mobile-page .hint, .mobile-page .hint.small { font-size: 11px; }
+.mobile-page .side-tasks { grid-template-columns: 1fr; }
+
+.mobile-page .hero { padding: 18px 16px; grid-template-columns: 1fr; gap: 8px; border-radius: 18px; }
+.mobile-page .hero h1 { font-size: 26px; margin: 10px 0; }
+.mobile-page .hero p { font-size: 12px; line-height: 1.6; }
+.mobile-page .hero-actions { margin-top: 14px; gap: 10px; }
+.mobile-page .ghost-btn { padding: 9px 13px; font-size: 12px; }
+.mobile-page .hero-visual { min-height: 170px; }
+.mobile-page .hero::before { width: 240px; height: 240px; }
+
+.mobile-page .section-head { margin: 18px 2px 10px; }
+.mobile-page .section-head h2 { font-size: 19px; }
+.mobile-page .asu-tabs { flex-wrap: nowrap; overflow-x: auto; padding: 5px; scrollbar-width: none; }
+.mobile-page .asu-tabs::-webkit-scrollbar { display: none; }
+.mobile-page .asu-tab { white-space: nowrap; padding: 9px 12px; font-size: 12px; }
+.mobile-page .tab-indicator { display: none; }
+.mobile-page .asu-tab.active { background: linear-gradient(135deg, rgba(139,92,246,.72), rgba(236,72,153,.42)); box-shadow: 0 8px 20px rgba(139,92,246,.28); }
+
+.mobile-page .urgent-strip { padding: 12px; gap: 10px; margin-bottom: 12px; }
+.mobile-page .urgent-copy b { font-size: 12px; }
+.mobile-page .urgent-copy span { font-size: 10px; }
+.mobile-page .urgent-action { padding: 7px 10px; font-size: 10px; }
+
+.mobile-page .asu-toolbar { flex-direction: column; align-items: stretch; gap: 8px; margin-bottom: 14px; }
+.mobile-page .search-box { width: 100%; min-width: 0; }
+.mobile-page .filter-chips, .mobile-page .semester-tabs, .mobile-page .day-tabs { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; scrollbar-width: none; }
+.mobile-page .filter-chips::-webkit-scrollbar, .mobile-page .semester-tabs::-webkit-scrollbar, .mobile-page .day-tabs::-webkit-scrollbar { display: none; }
+.mobile-page .chip, .mobile-page .semester-tab, .mobile-page .day-tab { white-space: nowrap; }
+.mobile-page .asu-group { margin-bottom: 18px; }
+.mobile-page .asu-group-title { font-size: 9px; margin-left: 2px; }
+.mobile-page .asu-list { gap: 10px; }
+
+.mobile-page .asu-card, .mobile-page .attendance-row, .mobile-page .asu-notif { padding: 14px; border-radius: 15px; }
+.mobile-page .task-title { font-size: 15px; }
+.mobile-page .msg-snippet { font-size: 11px; }
+.mobile-page .card-actions { gap: 8px; }
+.mobile-page .grade-grid { grid-template-columns: 1fr; gap: 10px; }
+.mobile-page .grade-head { padding: 14px 14px 10px; }
+.mobile-page .grade-meta { padding: 0 14px 12px; }
+.mobile-page .grade-body { padding: 0 14px; }
+.mobile-page .grade-card.is-open .grade-body { padding: 12px 14px 16px; }
+.mobile-page .ring-md { width: 66px; height: 66px; }
+.mobile-page .ring-md .ring-center span { font-size: 15px; }
+.mobile-page .semester-stats { grid-template-columns: 1fr 1fr; }
+.mobile-page .semester-stat b { font-size: 17px; }
+
+.mobile-page .attendance-hero { padding: 14px; gap: 14px; }
+.mobile-page .ring-lg { width: 118px; height: 118px; }
+.mobile-page .ring-lg .ring-center span { font-size: 28px; }
+.mobile-page .attendance-hero-title { font-size: 16px; }
+.mobile-page .attendance-course-head { margin: 16px 0 4px; padding: 11px 12px; }
+.mobile-page .course-head-text { font-size: 16px; }
+.mobile-page .mark-dot { min-width: 24px; height: 22px; padding: 0 6px; font-size: 9px; }
+.mobile-page .notif-day-head { margin-top: 12px; }
+.mobile-page .schedule-item { grid-template-columns: 52px 12px minmax(0, 1fr); gap: 6px; }
+.mobile-page .schedule-time { padding-top: 10px; }
+.mobile-page .schedule-time b { font-size: 12px; }
+.mobile-page .schedule-card { padding: 11px 12px; }
+.mobile-page .schedule-subject { font-size: 13px; }
+
+.mobile-page .sparkles, .mobile-page .cursor-glow, .mobile-page .grid-plane { display: none; }
+.mobile-page .orb { filter: blur(55px); opacity: .35; }
+
+.mobile-page .toast-host {
+  left: 12px; right: 12px; bottom: calc(var(--mobile-nav-h) + 10px + env(safe-area-inset-bottom));
+}
+.mobile-page .toast { min-width: 0; max-width: none; }
+
+.mobile-nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+  padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, rgba(22,11,44,.94), rgba(10,6,22,.98));
+  border-top: 1px solid var(--stroke-hi);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 -12px 34px rgba(7,3,18,.6);
+}
+.mobile-tab {
+  border: 1px solid transparent; background: transparent; color: var(--muted); cursor: pointer;
+  display: grid; place-items: center; gap: 2px; padding: 6px 2px; border-radius: 12px;
+  font-size: 9px; font-weight: 700; transition: all .3s var(--ease);
+}
+.mobile-tab span { font-size: 16px; line-height: 1; }
+.mobile-tab:hover, .mobile-tab.active { color: #fff; }
+.mobile-tab.active {
+  background: linear-gradient(135deg, rgba(139,92,246,.45), rgba(236,72,153,.25));
+  border-color: var(--stroke-hi); box-shadow: 0 0 18px rgba(168,85,247,.25);
+}

@@ -1,0 +1,24 @@
+{
+    "pollSeconds":  60,
+    "lookbackDays":  30,
+    "maxMessages":  250,
+    "asuPollSeconds":  18000,
+    "terms":  [
+                  "2.510-2",
+                  "25102",
+                  "срок сдачи",
+                  "задание",
+                  "Д.К.Б",
+                  "отзыв"
+              ],
+    "site":  {
+                 "title":  "АСУ.HOMEWORK",
+                 "subtitle":  "задания, оценки и посещения портала",
+                 "group":  "2.510-2",
+                 "accent":  "#8b5cf6",
+                 "accent2":  "#ec4899",
+                 "showCubeGifs":  true,
+                 "showSparkles":  true,
+                 "pageRefreshSeconds":  60
+             }
+}

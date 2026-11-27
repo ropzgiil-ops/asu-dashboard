@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <title>АСУ • Админ-панель</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin.css">
+</head>
+<body class="asu-page admin-page">
+  <div class="scene" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="grid-plane"></div>
+    <div class="beam"></div>
+  </div>
+
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><span>А</span></div>
+        <div>
+          <div class="brand-name">АСУ<span>.ADMIN</span></div>
+          <div class="brand-sub">статистика и управление сайтом</div>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Навигация">
+        <a class="nav-link" href="/asu.html">Дашборд ↗</a>
+        <a class="nav-link" href="/mobile.html">Телефон ↗</a>
+      </nav>
+      <button id="adminRefreshBtn" class="glass-btn icon" type="button" title="Обновить данные"><span class="refresh-icon">↻</span></button>
+    </header>
+
+    <main class="layout admin-layout">
+      <section id="adminLogin" class="admin-login panel">
+        <div class="brand-mark login-mark"><span>А</span></div>
+        <div class="eyebrow">АДМИНИСТРАТОР</div>
+        <h1 class="grad-text">Вход в админ-панель</h1>
+        <p>Введите админ-код (по умолчанию совпадает с PIN сайта).</p>
+        <form id="adminLoginForm">
+          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="••••••••" aria-label="Админ-код">
+          <button class="ghost-btn" type="submit">Войти →</button>
+        </form>
+        <p id="adminLoginError" class="pin-error hidden">Неверный админ-код</p>
+      </section>
+
+      <div id="adminContent" class="admin-content hidden">
+        <section class="panel admin-hero">
+          <div class="eyebrow">АСУ / УПРАВЛЕНИЕ</div>
+          <h1 class="grad-text">Админ-панель</h1>
+          <p id="adminStatusLine">Загружаю статистику…</p>
+        </section>
+
+        <section class="admin-section">
+          <div class="section-head"><h2>Сводка</h2><span id="adminServerTime" class="count-badge">—</span></div>
+          <div class="admin-stats">
+            <div class="stat"><div id="statRequests" class="stat-value">0</div><div class="stat-label">запросов всего</div></div>
+            <div class="stat"><div id="statApi" class="stat-value">0</div><div class="stat-label">API-запросов</div></div>
+            <div class="stat"><div id="statRefreshes" class="stat-value">0</div><div class="stat-label">обновлений</div></div>
+            <div class="stat"><div id="statSessions" class="stat-value">0</div><div class="stat-label">входов на сайт</div></div>
+            <div class="stat"><div id="statAdmin" class="stat-value">0</div><div class="stat-label">входов в админку</div></div>
+            <div class="stat"><div id="statAssignments" class="stat-value">0</div><div class="stat-label">заданий в данных</div></div>
+            <div class="stat"><div id="statGrades" class="stat-value">0</div><div class="stat-label">оценок</div></div>
+            <div class="stat"><div id="statSchedule" class="stat-value">0</div><div class="stat-label">занятий в расписании</div></div>
+          </div>
+        </section>
+
+        <section class="admin-section panel">
+          <div class="section-head"><h2>Посещения по страницам</h2></div>
+          <div id="adminPathChart" class="admin-chart"></div>
+          <h3 class="admin-subhead">Последние обновления данных</h3>
+          <div id="adminRefreshList" class="admin-refresh-list"></div>
+        </section>
+
+        <section class="admin-section panel">
+          <div class="section-head"><h2>Настройки сайта</h2></div>
+          <div class="admin-form">
+            <label>Заголовок <input id="cfgTitle" type="text"></label>
+            <label>Подзаголовок <input id="cfgSubtitle" type="text"></label>
+            <label>Группа <input id="cfgGroup" type="text"></label>
+            <label>Основной цвет <input id="cfgAccent" type="color"></label>
+            <label>Акцентный цвет <input id="cfgAccent2" type="color"></label>
+            <label>Обновление страницы, сек <input id="cfgPageRefresh" type="number" min="15" max="3600"></label>
+            <label>Опрос АСУ, часов <input id="cfgPollHours" type="number" min="0.1" max="24" step="0.1"></label>
+            <label class="check-row"><input id="cfgGifs" type="checkbox"> Гифки на кубе</label>
+            <label class="check-row"><input id="cfgSparkles" type="checkbox"> Светящиеся частицы</label>
+          </div>
+          <button id="saveConfigBtn" class="ghost-btn" type="button">Сохранить настройки</button>
+        </section>
+
+        <section class="admin-section panel">
+          <div class="section-head"><h2>Данные</h2></div>
+          <p id="adminDataLine" class="hint">—</p>
+          <button id="forceRefreshBtn" class="ghost-btn" type="button">Запустить полное обновление →</button>
+        </section>
+
+        <section class="admin-section panel">
+          <div class="section-head"><h2>Безопасность</h2></div>
+          <div class="admin-form">
+            <label>Новый PIN сайта (8 цифр) <input id="newSitePin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
+            <button id="changePinBtn" class="ghost-btn" type="button">Сменить PIN сайта</button>
+            <label>Новый админ-код (8 цифр) <input id="newAdminPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••••••"></label>
+            <button id="changeAdminPinBtn" class="ghost-btn" type="button">Сменить админ-код</button>
+          </div>
+          <div class="admin-actions">
+            <button id="clearSessionsBtn" class="ghost-btn" type="button">Сбросить все сессии</button>
+            <button id="adminLogoutBtn" class="ghost-btn" type="button">Выйти из админки</button>
+          </div>
+          <p class="hint small">После смены PIN сайта все посетители должны ввести новый код. Сессии живут только до закрытия вкладки.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="crypto.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>

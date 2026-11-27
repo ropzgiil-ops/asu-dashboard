@@ -1,0 +1,52 @@
+name: Update ASU data
+
+on:
+  schedule:
+    - cron: '0 */5 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install crypto dependency
+        run: python -m pip install --quiet cryptography
+
+      - name: Scrape portal and LK
+        shell: pwsh
+        env:
+          ASU_LOGIN: ${{ secrets.ASU_LOGIN }}
+          ASU_PASSWORD: ${{ secrets.ASU_PASSWORD }}
+          LK_LOGIN: ${{ secrets.LK_LOGIN }}
+          LK_PASSWORD: ${{ secrets.LK_PASSWORD }}
+          ASU_CLOUD: '1'
+          ASU_OUTPUT: ${{ github.workspace }}\data\asu.json
+        run: |
+          if (-not $env:ASU_LOGIN -or -not $env:ASU_PASSWORD) { throw 'ASU_LOGIN / ASU_PASSWORD secrets are missing' }
+          ./asu.ps1 -Once
+
+      - name: Build encrypted static site
+        env:
+          SITE_PASSWORD: ${{ secrets.ASU_PASSWORD }}
+        run: python prepare_cloud.py
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
+          force_orphan: true
