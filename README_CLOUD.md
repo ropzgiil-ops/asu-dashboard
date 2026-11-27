@@ -6,7 +6,7 @@
 2. Распакуй `cloud-package.zip` в корень репозитория (включая скрытую папку `.github`).
    Файлы можно просто перетащить через веб-интерфейс GitHub — git не нужен.
 3. Settings -> Secrets and variables -> Actions -> New repository secret. Добавь 4 секрета:
-   - `ASU_LOGIN` — логин портала (например `reutov.25102`)
+   - `ASU_LOGIN` — логин портала (например `student.university`)
    - `ASU_PASSWORD` — пароль портала
    - `LK_LOGIN` — логин ЛК (можно тот же, что и портал)
    - `LK_PASSWORD` — пароль ЛК (можно тот же, что и портал)
