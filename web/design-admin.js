@@ -109,7 +109,7 @@
       {
         title: 'Куб и звук ПК',
         fields: [
-          { key: 'cubeAnim', label: 'Анимация куба', type: 'text', badge: 'PC' },
+          { key: 'cubeAnim', label: 'Анимация куба', type: 'select', badge: 'PC', options: ['spin', 'slow-orbit', 'tumble', 'wobble', 'flip', 'bounce', 'spiral', 'pulse', 'tilt-sway', 'zoom-spin', 'gyro', 'glitch'] },
           { key: 'cubeSpeed', label: 'Скорость куба', type: 'range', min: 0.2, max: 3, step: 0.1, badge: 'PC' },
           { key: 'cubeGlow', label: 'Свечение куба (%)', type: 'range', min: 0, max: 200, step: 5, badge: 'PC' },
           { key: 'cubeMaterial', label: 'Материал куба', type: 'select', badge: 'PC', options: ['glass', 'neon', 'matte', 'image'] },
@@ -127,7 +127,7 @@
           { key: 'tapFeedback', label: 'Отклик при нажатии', type: 'checkbox', badge: 'MOBILE' },
           { key: 'stickyFilters', label: 'Липкие фильтры', type: 'checkbox', badge: 'MOBILE' },
           { key: 'swipeActions', label: 'Свайп-действия', type: 'checkbox', badge: 'MOBILE' },
-          { key: 'pullRefresh', label: 'Pull-to-refresh', type: 'select', badge: 'MOBILE', options: ['off', 'simple', 'branded'] }
+          { key: 'pullRefresh', label: 'Обновление жестом', type: 'select', badge: 'MOBILE', options: ['off', 'simple', 'branded'] }
         ]
       },
       {
@@ -145,7 +145,7 @@
       {
         title: 'Куб на телефоне',
         fields: [
-          { key: 'cubeAnim', label: 'Анимация куба', type: 'text', badge: 'MOBILE' },
+          { key: 'cubeAnim', label: 'Анимация куба', type: 'select', badge: 'MOBILE', options: ['spin', 'slow-orbit', 'tumble', 'wobble', 'flip', 'bounce', 'spiral', 'pulse', 'tilt-sway', 'zoom-spin', 'gyro', 'glitch'] },
           { key: 'cubeSpeed', label: 'Скорость куба', type: 'range', min: 0.2, max: 3, step: 0.1, badge: 'MOBILE' },
           { key: 'cubeGlow', label: 'Свечение куба (%)', type: 'range', min: 0, max: 200, step: 5, badge: 'MOBILE' },
           { key: 'cubeMaterial', label: 'Материал куба', type: 'select', badge: 'MOBILE', options: ['glass', 'neon', 'matte', 'image'] }
