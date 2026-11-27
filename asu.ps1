@@ -1,4 +1,4 @@
-﻿param([switch]$Once)
+param([switch]$Once)
 
 # ASU (Moodle) poller for the local homework notifier.
 # Windows PowerShell 5.1 compatible. This file MUST be UTF-8 with BOM.
@@ -1278,7 +1278,7 @@ while ($true) {
         $prevGrades = @()
         $prevAttendance = $null
         $prevTimetable = $null
-        $user = 'reutov.25102'
+        $user = 'student'
         if ($null -ne $previous) {
             $previousUser = Get-FieldValue $previous 'user'
             if ($previousUser) { $user = [string]$previousUser }
