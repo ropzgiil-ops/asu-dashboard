@@ -8,6 +8,7 @@
   <title>АСУ • Админ-панель</title>
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/cube-animations.css">
+  <link rel="stylesheet" href="/design-system.css">
   <link rel="stylesheet" href="/admin.css">
 </head>
 <body class="asu-page admin-page">
@@ -63,6 +64,7 @@
           <button class="admin-tab" type="button" data-section="tools">Инструменты</button>
           <button class="admin-tab" type="button" data-section="log">Журнал</button>
           <button class="admin-tab" type="button" data-section="animations">Анимации 3D</button>
+          <button class="admin-tab" type="button" data-section="design">Дизайн</button>
         </div>
 
         <!-- OVERVIEW -->
@@ -223,7 +225,7 @@
           </div>
           <div id="logList" class="log-list"></div>
         </section>
-        <section class="admin-section" id="animPanel" aria-labelledby="animPanelTitle">
+        <section class="admin-section hidden" data-panel="animations" id="animPanel" aria-labelledby="animPanelTitle">
           <header class="admin-section-header">
             <h2 id="animPanelTitle">3D-анимация главного куба</h2>
           </header>
@@ -241,11 +243,27 @@
           </div>
         </section>
         
+        <section class="admin-section hidden" data-panel="design" id="designPanel">
+          <h2 class="admin-section-title">Система дизайна</h2>
+          <div class="ds-tabs" role="tablist">
+            <button type="button" class="ds-tab-btn is-active" data-design-tab="common">Общие</button>
+            <button type="button" class="ds-tab-btn" data-design-tab="pc">ПК</button>
+            <button type="button" class="ds-tab-btn" data-design-tab="mobile">Телефон</button>
+            <button type="button" class="ds-tab-btn" data-design-tab="publish">Публикация</button>
+          </div>
+          <div id="designCommon" class="ds-tab-pane is-active"></div>
+          <div id="designPc" class="ds-tab-pane"></div>
+          <div id="designMobile" class="ds-tab-pane"></div>
+          <div id="designPublish" class="ds-tab-pane"></div>
+          <div id="designStatus" class="ds-status"></div>
+        </section>
       </div>
     </main>
   </div>
 
   <script src="crypto.js"></script>
+  <script src="design-apply.js"></script>
+  <script src="design-admin.js"></script>
   <script src="cube-animations.js"></script>
   <script src="/admin.js"></script>
 </body>

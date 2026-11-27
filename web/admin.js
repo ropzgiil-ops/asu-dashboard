@@ -236,7 +236,7 @@
     const host = el('configPreview');
     if (!host) return;
     host.replaceChildren();
-    const cfg = configFromForm();
+    const cfg = ((configFromForm().site || {}).common) || {};
     const title = document.createElement('strong');
     title.textContent = cfg.title || 'АСУ.HOMEWORK';
     const sub = document.createElement('span');
@@ -303,6 +303,15 @@
       if (!bundle || bundle.v !== 1) throw new Error('неизвестный формат снимка');
       state.blob = blob;
       state.bundle = bundle;
+  window.__ASU_BASE_SETTINGS__ = (state.bundle && state.bundle.settings) || { asuPollSeconds: 18000, site: (state.bundle && state.bundle.site) || {} };
+  window.__ASU_SITE_CONFIG__ = (state.bundle && state.bundle.site) || {};
+  if (window.DesignSystem && state.bundle && state.bundle.site) {
+    window.DesignSystem.apply(state.bundle.site);
+  }
+  if (window.DesignAdmin && !window.__DESIGN_ADMIN_INIT__) {
+    window.__DESIGN_ADMIN_INIT__ = true;
+    window.DesignAdmin.init({ getBaseConfig: () => window.__ASU_BASE_SETTINGS__, toast, log: logAction, CLOUD, BASE, download, copy });
+  }
       el('configNote').textContent = 'В облаке настройки меняются через репозиторий GitHub. Скачайте settings.json и залейте его в data/settings.json.';
       for (const id of ['saveConfigBtn', 'changePinBtn', 'changeAdminPinBtn', 'clearSessionsBtn']) {
         el(id).disabled = true;
@@ -315,6 +324,15 @@
       ]);
       showContent();
       state.bundle = { asu: data, site: config.site || {}, adminStats: stats };
+  window.__ASU_BASE_SETTINGS__ = config || { asuPollSeconds: 18000, site: (state.bundle && state.bundle.site) || {} };
+  window.__ASU_SITE_CONFIG__ = (state.bundle && state.bundle.site) || {};
+  if (window.DesignSystem && state.bundle && state.bundle.site) {
+    window.DesignSystem.apply(state.bundle.site);
+  }
+  if (window.DesignAdmin && !window.__DESIGN_ADMIN_INIT__) {
+    window.__DESIGN_ADMIN_INIT__ = true;
+    window.DesignAdmin.init({ getBaseConfig: () => window.__ASU_BASE_SETTINGS__, toast, log: logAction, CLOUD, BASE, download, copy });
+  }
       state.localStats = stats;
       state.localConfig = config.settings || {};
       el('configNote').textContent = 'Изменения сохраняются на локальном сервере.';

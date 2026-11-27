@@ -1,24 +1,85 @@
 {
-    "pollSeconds":  60,
-    "lookbackDays":  30,
-    "maxMessages":  250,
-    "asuPollSeconds":  18000,
-    "terms":  [
-                  "2.510-2",
-                  "25102",
-                  "срок сдачи",
-                  "задание",
-                  "Д.К.Б",
-                  "отзыв"
-              ],
-    "site":  {
-                 "title":  "АСУ.HOMEWORK",
-                 "subtitle":  "задания, оценки и посещения портала",
-                 "group":  "2.510-2",
-                 "accent":  "#8b5cf6",
-                 "accent2":  "#ec4899",
-                 "showCubeGifs":  true,
-                 "showSparkles":  true,
-                 "pageRefreshSeconds":  60
-             }
+  "pollSeconds": 60,
+  "lookbackDays": 30,
+  "maxMessages": 250,
+  "asuPollSeconds": 18000,
+  "terms": [
+    "2.510-2",
+    "25102",
+    "срок сдачи",
+    "задание",
+    "Д.К.Б",
+    "отзыв"
+  ],
+  "site": {
+    "common": {
+      "theme": "dark",
+      "font": "system",
+      "fontScale": 100,
+      "radius": 16,
+      "density": "normal",
+      "accent": "#8b5cf6",
+      "accent2": "#ec4899",
+      "bg": "#0a0614",
+      "surface": 0.62,
+      "title": "АСУ.HOMEWORK",
+      "subtitle": "задания, оценки и посещения портала",
+      "group": "2.510-2",
+      "showCubeGifs": true,
+      "showSparkles": true,
+      "pageRefreshSeconds": 60,
+      "cardAnim": "none",
+      "numberAnim": true,
+      "ringAnim": "smooth",
+      "preset": "neon"
+    },
+    "pc": {
+      "background": "orbs",
+      "bgIntensity": 100,
+      "blur": 20,
+      "cursorGlow": true,
+      "cursorSize": 180,
+      "tilt": 60,
+      "hover": "lift",
+      "scrollbar": "thin",
+      "contentWidth": 1480,
+      "side": "right",
+      "heroCube": "show",
+      "heroCubeSize": 120,
+      "particles": "low",
+      "reveal": "fade",
+      "focusMode": false,
+      "heroBg": "gradient",
+      "heroBgUrl": "",
+      "cubeAnim": "spin",
+      "cubeSpeed": 1,
+      "cubeGlow": 100,
+      "cubeMaterial": "glass",
+      "sound": false
+    },
+    "mobile": {
+      "nav": "glass",
+      "navSize": "normal",
+      "compactCards": true,
+      "cardFont": "m",
+      "tapSize": "normal",
+      "stickyFilters": true,
+      "simpleBg": "auto",
+      "hideHero": true,
+      "reorder": [
+        "summary",
+        "important",
+        "attendance"
+      ],
+      "swipeActions": false,
+      "pullRefresh": "off",
+      "tapFeedback": true,
+      "highContrast": false,
+      "cubeAnim": "slow-orbit",
+      "cubeSpeed": 1,
+      "cubeGlow": 100,
+      "cubeMaterial": "glass",
+      "particles": "off"
+    }
+  }
 }

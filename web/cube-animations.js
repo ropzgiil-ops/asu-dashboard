@@ -83,6 +83,7 @@ document.addEventListener('DOMContentLoaded', () => {
   panel.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-anim-id]');
     if (!btn) return;
+    try { localStorage.setItem('dashboard_cube_anim_user', '1'); } catch (_) {}
     applyCubeAnim(btn.dataset.animId);
   });
 });

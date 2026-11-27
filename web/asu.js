@@ -1730,30 +1730,41 @@ async function applySiteConfig() {
     }
     if (!cfg) return;
     state.siteConfig = cfg;
-    const root = document.documentElement;
-    if (cfg.accent) root.style.setProperty('--violet', cfg.accent);
-    if (cfg.accent2) root.style.setProperty('--pink', cfg.accent2);
-    if (cfg.title) {
+
+    if (window.DesignSystem && typeof window.DesignSystem.apply === 'function') {
+      window.DesignSystem.apply(cfg);
+    } else {
+      const fallback = cfg.common || cfg;
+      const root = document.documentElement;
+      if (fallback.accent) root.style.setProperty('--violet', fallback.accent);
+      if (fallback.accent2) root.style.setProperty('--pink', fallback.accent2);
+    }
+
+    const common = cfg.common || cfg;
+    if (common.title) {
       const brand = document.querySelector('.brand-name');
-      if (brand) brand.textContent = cfg.title;
+      if (brand) brand.textContent = common.title;
     }
-    if (cfg.subtitle) {
+    if (common.subtitle) {
       const sub = document.querySelector('.brand-sub');
-      if (sub) sub.textContent = cfg.subtitle;
+      if (sub) sub.textContent = common.subtitle;
     }
-    if (cfg.group) {
+    if (common.group) {
       const chip = document.querySelector('.group-chip');
-      if (chip) chip.textContent = cfg.group;
+      if (chip) chip.textContent = common.group;
     }
-    document.body.classList.toggle('no-sparkles', cfg.showSparkles === false);
-    if (cfg.showCubeGifs === false) {
+
+    document.body.classList.toggle('no-sparkles', common.showSparkles === false);
+    if (common.showCubeGifs === false) {
       document.querySelectorAll('.cube .face').forEach((face) => face.style.removeProperty('--gif'));
     }
+
     return cfg;
   } catch (_) {
     return null;
   }
 }
+
 
 async function init() {
   if (!(await ensureTabAuth())) return;

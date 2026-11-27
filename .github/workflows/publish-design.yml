@@ -1,0 +1,74 @@
+# .github/workflows/publish-design.yml
+name: Publish Design Settings
+
+on:
+  workflow_dispatch:
+    inputs:
+      settings:
+        description: Full settings.json payload
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publish-design:
+    runs-on: ubuntu-latest
+    steps:
+      # Получаем репозиторий (ветка main)
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      # Настраиваем Python 3.12 и зависимость для prepare_cloud.py
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install cryptography
+
+      # Записываем переданный JSON в data/settings.json
+      - name: Write data/settings.json
+        env:
+          SETTINGS_JSON: ${{ inputs.settings }}
+        run: |
+          python - << 'PY'
+          import json, os, pathlib
+          raw = os.environ.get('SETTINGS_JSON', '').strip()
+          data = json.loads(raw)
+          path = pathlib.Path('data/settings.json')
+          path.parent.mkdir(parents=True, exist_ok=True)
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          PY
+
+      # Фиксируем изменения в main, если data/settings.json изменился
+      - name: Commit settings to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/settings.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update design settings"
+            git push origin HEAD:main
+          fi
+
+      # Собираем статический бандл в ./site
+      - name: Build cloud bundle
+        env:
+          SITE_PASSWORD: ${{ secrets.ASU_PASSWORD }}
+        run: python prepare_cloud.py
+
+      # Публикуем ./site в gh-pages
+      - name: Deploy to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          force_orphan: true

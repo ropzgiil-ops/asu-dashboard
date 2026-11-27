@@ -19,14 +19,71 @@ SITE_DATA = SITE / 'data'
 ITERATIONS = 600_000
 
 SITE_DEFAULTS = {
-    'title': 'АСУ.HOMEWORK',
-    'subtitle': 'задания, оценки и посещения портала',
-    'group': '2.510-2',
-    'accent': '#8b5cf6',
-    'accent2': '#ec4899',
-    'showCubeGifs': True,
-    'showSparkles': True,
-    'pageRefreshSeconds': 60,
+    'common': {
+        'theme': 'dark',
+        'font': 'system',
+        'fontScale': 100,
+        'radius': 16,
+        'density': 'normal',
+        'accent': '#8b5cf6',
+        'accent2': '#ec4899',
+        'bg': '#0a0614',
+        'surface': 0.62,
+        'title': 'АСУ.HOMEWORK',
+        'subtitle': 'задания, оценки и посещения портала',
+        'group': '2.510-2',
+        'showCubeGifs': True,
+        'showSparkles': True,
+        'pageRefreshSeconds': 60,
+        'cardAnim': 'none',
+        'numberAnim': True,
+        'ringAnim': 'smooth',
+        'preset': 'neon',
+    },
+    'pc': {
+        'background': 'orbs',
+        'bgIntensity': 100,
+        'blur': 20,
+        'cursorGlow': True,
+        'cursorSize': 180,
+        'tilt': 60,
+        'hover': 'lift',
+        'scrollbar': 'thin',
+        'contentWidth': 1480,
+        'side': 'right',
+        'heroCube': 'show',
+        'heroCubeSize': 120,
+        'particles': 'low',
+        'reveal': 'fade',
+        'focusMode': False,
+        'heroBg': 'gradient',
+        'heroBgUrl': '',
+        'cubeAnim': 'spin',
+        'cubeSpeed': 1,
+        'cubeGlow': 100,
+        'cubeMaterial': 'glass',
+        'sound': False,
+    },
+    'mobile': {
+        'nav': 'glass',
+        'navSize': 'normal',
+        'compactCards': True,
+        'cardFont': 'm',
+        'tapSize': 'normal',
+        'stickyFilters': True,
+        'simpleBg': 'auto',
+        'hideHero': True,
+        'reorder': ['summary', 'important', 'attendance'],
+        'swipeActions': False,
+        'pullRefresh': 'off',
+        'tapFeedback': True,
+        'highContrast': False,
+        'cubeAnim': 'slow-orbit',
+        'cubeSpeed': 1,
+        'cubeGlow': 100,
+        'cubeMaterial': 'glass',
+        'particles': 'off',
+    },
 }
 
 
@@ -67,10 +124,41 @@ for html in SITE.glob('*.html'):
 
 asu = load_json(ROOT / 'data' / 'asu.json', {})
 settings = load_json(ROOT / 'data' / 'settings.json', {})
-site_cfg = dict(SITE_DEFAULTS)
-for key, value in (settings.get('site') or {}).items():
-    if key in site_cfg:
-        site_cfg[key] = value
+def _deep_merge_site(defaults, incoming):
+    out = {}
+    for k, v in defaults.items():
+        if isinstance(v, dict):
+            out[k] = _deep_merge_site(v, {})
+        elif isinstance(v, list):
+            out[k] = list(v)
+        else:
+            out[k] = v
+    if not isinstance(incoming, dict):
+        return out
+    for k, v in incoming.items():
+        if isinstance(v, dict) and isinstance(out.get(k), dict):
+            out[k] = _deep_merge_site(out[k], v)
+        elif isinstance(v, list):
+            out[k] = list(v)
+        else:
+            out[k] = v
+    return out
+
+raw_site = dict(settings.get('site') or {})
+legacy_common_keys = (
+    'title', 'subtitle', 'group', 'accent', 'accent2',
+    'showCubeGifs', 'showSparkles', 'pageRefreshSeconds',
+    'theme', 'font', 'fontScale', 'radius', 'density', 'bg', 'surface',
+    'cardAnim', 'numberAnim', 'ringAnim', 'preset',
+)
+incoming_common = dict(raw_site.get('common') or {})
+for legacy_key in legacy_common_keys:
+    if legacy_key in raw_site and legacy_key not in incoming_common:
+        incoming_common[legacy_key] = raw_site[legacy_key]
+raw_site['common'] = incoming_common
+
+site_cfg = _deep_merge_site(SITE_DEFAULTS, raw_site)
+
 
 attendance = asu.get('attendance') or {}
 timetable = asu.get('timetable') or {}
