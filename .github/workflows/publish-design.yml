@@ -63,8 +63,8 @@ jobs:
       - name: Restore last good snapshot if needed
         shell: pwsh
         env:
-          SITE_PASSWORD: \${{ secrets.ASU_PASSWORD }}
-          ASU_OUTPUT: \${{ github.workspace }}/data/asu.json
+          SITE_PASSWORD: ${{ secrets.ASU_PASSWORD }}
+          ASU_OUTPUT: ${{ github.workspace }}/data/asu.json
         run: |
           $good = $false
           if (Test-Path $env:ASU_OUTPUT) {
