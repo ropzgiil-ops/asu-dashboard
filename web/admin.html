@@ -7,6 +7,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23ec4899'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
   <title>АСУ • Админ-панель</title>
   <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/cube-animations.css">
   <link rel="stylesheet" href="/admin.css">
 </head>
 <body class="asu-page admin-page">
@@ -61,6 +62,7 @@
           <button class="admin-tab" type="button" data-section="security">Безопасность</button>
           <button class="admin-tab" type="button" data-section="tools">Инструменты</button>
           <button class="admin-tab" type="button" data-section="log">Журнал</button>
+          <button class="admin-tab" type="button" data-section="animations">Анимации 3D</button>
         </div>
 
         <!-- OVERVIEW -->
@@ -221,11 +223,30 @@
           </div>
           <div id="logList" class="log-list"></div>
         </section>
+        <section class="admin-section" id="animPanel" aria-labelledby="animPanelTitle">
+          <header class="admin-section-header">
+            <h2 id="animPanelTitle">3D-анимация главного куба</h2>
+          </header>
+        
+          <div class="anim-columns">
+            <div class="anim-column">
+              <h3 class="anim-column-title">Для ПК</h3>
+              <div class="anim-list" id="animPcList"></div>
+            </div>
+        
+            <div class="anim-column">
+              <h3 class="anim-column-title">Для телефона</h3>
+              <div class="anim-list" id="animMobileList"></div>
+            </div>
+          </div>
+        </section>
+        
       </div>
     </main>
   </div>
 
   <script src="crypto.js"></script>
+  <script src="cube-animations.js"></script>
   <script src="/admin.js"></script>
 </body>
 </html>

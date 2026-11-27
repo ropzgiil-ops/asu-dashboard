@@ -559,6 +559,12 @@
     toast('Журнал очищен', 'success');
   });
 
+  const animPanel = el('animPanel');
+  if (animPanel) animPanel.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-anim-id]');
+    if (button) logAction('Смена анимации куба', button.dataset.animId);
+  });
+
   (async function start() {
     renderLog();
     if (CLOUD) { try { await loadAll(); } catch (error) { toast('Ошибка загрузки: ' + error.message, 'error'); } return; }
