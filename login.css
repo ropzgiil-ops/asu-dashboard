@@ -1,0 +1,72 @@
+body.login-page { display: grid; place-items: center; min-height: 100vh; padding: 24px 14px; }
+
+.login-wrap { position: relative; z-index: 1; width: 100%; max-width: 400px; }
+.login-card {
+  position: relative; overflow: hidden; padding: 30px 28px 26px; border-radius: 24px; text-align: center;
+  animation: drop-in .7s var(--ease) both, login-float 8s ease-in-out 1s infinite;
+}
+.login-card::before {
+  content: ""; position: absolute; width: 260px; height: 260px; right: -120px; top: -140px;
+  border-radius: 50%; background: rgba(168,85,247,.24); filter: blur(45px); pointer-events: none;
+}
+@keyframes login-float { 50% { box-shadow: 0 34px 90px rgba(111,35,214,.42), inset 0 1px 0 rgba(255,255,255,.08); } }
+.login-card.shake { animation: pin-shake .45s ease; }
+@keyframes pin-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(3px); }
+}
+
+.login-mark { width: 56px; height: 56px; margin: 0 auto 16px; font-size: 26px; }
+.login-card h1 { font-size: 24px; margin: 10px 0 8px; letter-spacing: -.02em; }
+.login-sub { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 0 0 22px; }
+
+.pin-field { position: relative; height: 46px; margin-bottom: 18px; }
+.pin-field input {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: text;
+  border: 0; outline: 0; background: transparent; color: transparent;
+}
+.pin-dots { display: flex; justify-content: center; align-items: center; gap: 10px; height: 100%; }
+.pin-dot {
+  width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--stroke-hi);
+  background: rgba(10,6,22,.6); transition: all .3s var(--ease);
+}
+.pin-dot.filled {
+  background: linear-gradient(135deg, #fff, var(--violet-2));
+  border-color: transparent; transform: scale(1.25);
+  box-shadow: 0 0 14px 4px rgba(168,85,247,.75);
+}
+
+.keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-bottom: 16px; }
+.keypad button {
+  height: 52px; border-radius: 14px; cursor: pointer;
+  border: 1px solid var(--stroke); color: var(--text);
+  background: linear-gradient(150deg, rgba(45,24,82,.75), rgba(18,10,38,.7));
+  font-size: 20px; font-weight: 800;
+  transition: transform .25s var(--ease), box-shadow .25s, border-color .25s, background .25s;
+}
+.keypad button:hover {
+  transform: translateY(-2px); border-color: var(--stroke-hi);
+  box-shadow: 0 12px 26px rgba(139,92,246,.28);
+}
+.keypad button:active { transform: scale(.94); }
+.keypad .key-util { color: var(--muted); font-size: 18px; }
+.keypad .key-go {
+  color: #fff; background: linear-gradient(135deg, rgba(139,92,246,.85), rgba(236,72,153,.6));
+  border-color: var(--stroke-hi);
+}
+
+.enter-btn { width: 100%; font-size: 13px; padding: 12px; }
+.enter-btn span { color: var(--violet-2); margin-left: 4px; }
+.pin-error { color: #fda4af; font-size: 11px; margin: 12px 0 0; }
+.pin-error.hidden { display: none; }
+
+@media (max-width: 420px) {
+  .login-card { padding: 24px 18px 20px; border-radius: 20px; }
+  .keypad button { height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-card, .login-card.shake { animation: none; }
+}

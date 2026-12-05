@@ -1,0 +1,495 @@
+/* web/design-admin-lux.css */
+#designPanel {
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  padding: 22px;
+  border-radius: 22px;
+  background:
+    linear-gradient(145deg, rgba(22, 16, 44, 0.92), rgba(11, 8, 24, 0.96));
+  border: 1px solid rgba(167, 139, 250, 0.28);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 36px rgba(139, 92, 246, 0.12);
+  animation: dsLuxPanelIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#designPanel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(139, 92, 246, 0.2),
+    rgba(236, 72, 153, 0.1) 38%,
+    transparent 70%
+  );
+  opacity: 0.9;
+  transition: opacity 0.35s ease;
+}
+
+#designPanel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+#designPanel > * {
+  position: relative;
+  z-index: 1;
+}
+
+#designPanel .admin-section-title {
+  margin: 0 0 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  background: linear-gradient(90deg, #f8fafc, #d8b4fe 55%, #f9a8d4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Вкладки */
+#designPanel .ds-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+#designPanel .ds-tab-btn {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+  color: #e2e8f0;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+}
+
+#designPanel .ds-tab-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(167, 139, 250, 0.55);
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.28);
+}
+
+#designPanel .ds-tab-btn.is-active {
+  color: #ffffff;
+  border-color: rgba(236, 72, 153, 0.65);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.55), rgba(236, 72, 153, 0.48));
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Группы контролов */
+#designPanel .ds-group {
+  margin-bottom: 18px;
+  padding: 16px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+  animation: dsLuxGroupIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#designPanel .ds-group:hover {
+  border-color: rgba(167, 139, 250, 0.38);
+  box-shadow:
+    0 18px 38px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(139, 92, 246, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+#designPanel .ds-group-title {
+  margin: 0 0 14px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  letter-spacing: 0.02em;
+}
+
+#designPanel .ds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+/* Поля */
+#designPanel .ds-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(12, 9, 24, 0.42);
+  color: #e2e8f0;
+  font-size: 0.85rem;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#designPanel .ds-field:hover {
+  background: rgba(28, 20, 52, 0.62);
+  border-color: rgba(167, 139, 250, 0.34);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.12);
+}
+
+#designPanel .ds-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#designPanel .ds-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.14);
+  color: #ddd6fe;
+  animation: dsLuxBadgePulse 3.6s ease-in-out infinite;
+}
+
+/* Select */
+#designPanel select {
+  width: 100%;
+  padding: 9px 34px 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background-color: rgba(15, 11, 30, 0.86);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23d8b4fe' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 14px;
+  color: #f8fafc;
+  font-size: 0.86rem;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#designPanel select:hover,
+#designPanel select:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
+}
+
+#designPanel select option {
+  color-scheme: dark;
+  background: #140f24;
+  color: #f8fafc;
+}
+
+/* Range */
+#designPanel .ds-range-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#designPanel input[type="range"] {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  accent-color: #ec4899;
+  background: linear-gradient(90deg, rgba(139, 92, 246, 0.55), rgba(236, 72, 153, 0.55));
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+#designPanel input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.7);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+}
+
+#designPanel input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.95);
+}
+
+#designPanel input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 12px rgba(236, 72, 153, 0.7);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#designPanel input[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.2);
+}
+
+#designPanel .ds-range-val {
+  min-width: 48px;
+  text-align: right;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f5d0fe;
+  text-shadow: 0 0 10px rgba(236, 72, 153, 0.45);
+}
+
+/* Checkbox Toggle */
+#designPanel input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#designPanel input[type="checkbox"]::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #f8fafc;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#designPanel input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border-color: rgba(244, 114, 182, 0.8);
+  box-shadow: 0 0 16px rgba(236, 72, 153, 0.5);
+}
+
+#designPanel input[type="checkbox"]:checked::after {
+  transform: translateX(18px);
+}
+
+/* Text, Textarea, Color */
+#designPanel input[type="text"],
+#designPanel input[type="password"],
+#designPanel textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(15, 11, 30, 0.84);
+  color: #f8fafc;
+  font-size: 0.86rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+#designPanel input[type="text"]:focus,
+#designPanel input[type="password"]:focus,
+#designPanel textarea:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.24);
+}
+
+#designPanel input[type="color"] {
+  width: 46px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(15, 11, 30, 0.9);
+  cursor: pointer;
+}
+
+/* Пресеты */
+#designPanel .ds-presets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+#designPanel .ds-preset-card {
+  position: relative;
+  padding: 12px 12px 12px 40px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(145deg, rgba(139, 92, 246, 0.14), rgba(236, 72, 153, 0.08));
+  color: #f8fafc;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#designPanel .ds-preset-card::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 14px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.55);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#designPanel .ds-preset-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(192, 132, 252, 0.6);
+  box-shadow: 0 10px 24px rgba(139, 92, 246, 0.28);
+}
+
+#designPanel .ds-preset-card:hover::before {
+  transform: perspective(120px) rotateX(22deg) rotateY(32deg) scale(1.08);
+}
+
+#designPanel .ds-preset-card.is-active {
+  border-color: #ec4899;
+  box-shadow: 0 0 22px rgba(236, 72, 153, 0.42);
+  animation: dsLuxPresetPulse 2.8s ease-in-out infinite;
+}
+
+/* Кнопки действий */
+#designPanel .ds-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+#designPanel button,
+#designPanel .ds-actions label.ds-tab-btn {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(236, 72, 153, 0.16));
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+#designPanel button:hover,
+#designPanel .ds-actions label.ds-tab-btn:hover {
+  transform: translateY(-2px);
+  border-color: rgba(236, 72, 153, 0.65);
+  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.32);
+}
+
+#designPanel button:active {
+  transform: scale(0.96);
+}
+
+#designPanel #designPublish .ds-actions button:last-child {
+  background: linear-gradient(135deg, #8b5cf6, #ec4899);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 8px 24px rgba(236, 72, 153, 0.4);
+}
+
+#designPanel .ds-reorder-item {
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(15, 11, 30, 0.72);
+}
+
+#designPanel .ds-reorder-item button {
+  padding: 4px 10px;
+  margin-left: 4px;
+}
+
+#designPanel .ds-status {
+  margin-top: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(15, 11, 30, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  font-size: 0.84rem;
+}
+
+@keyframes dsLuxPanelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dsLuxGroupIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dsLuxBadgePulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(139, 92, 246, 0); }
+  50% { box-shadow: 0 0 12px rgba(139, 92, 246, 0.38); }
+}
+
+@keyframes dsLuxPresetPulse {
+  0%, 100% { box-shadow: 0 0 16px rgba(236, 72, 153, 0.32); }
+  50% { box-shadow: 0 0 26px rgba(236, 72, 153, 0.58); }
+}
+
+@media (max-width: 700px) {
+  #designPanel {
+    padding: 14px;
+    border-radius: 16px;
+  }
+  #designPanel::before,
+  #designPanel::after {
+    display: none;
+  }
+  #designPanel .ds-grid,
+  #designPanel .ds-presets {
+    grid-template-columns: 1fr;
+  }
+  #designPanel .ds-group {
+    padding: 12px;
+  }
+  #designPanel .ds-group:hover,
+  #designPanel .ds-preset-card:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #designPanel,
+  #designPanel *,
+  #designPanel *::before,
+  #designPanel *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
