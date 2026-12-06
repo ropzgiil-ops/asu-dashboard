@@ -1,4 +1,4 @@
-﻿# ASU student cabinet (lk.asu.ru) reader for the dashboard.
+# ASU student cabinet (lk.asu.ru) reader for the dashboard.
 # Uses the same credentials as the Moodle portal (data/asu_account.json).
 # Source: Личный кабинет -> Студент -> Мой учебный план -> Посещаемость занятий.
 
@@ -50,7 +50,7 @@ function Open-LkSession {
 
     $session = New-Object Microsoft.PowerShell.Commands.WebRequestSession
     $session.UserAgent = $script:LkUserAgent
-    try { [void](Invoke-WebRequest -Uri ($script:LkBase + '/') -Method Get -WebSession $session -UseBasicParsing -TimeoutSec 45) } catch { }
+    try { [void](Invoke-WebRequest -Uri ($script:LkBase + '/') -Method Get -WebSession $session -UseBasicParsing -TimeoutSec 120) } catch { }
 
     # The login form answers only to XHR requests.
     $headers = @{
@@ -64,7 +64,7 @@ function Open-LkSession {
         auth_user_pass = $Credential.Password
         remember_me    = 'y'
     }
-    $response = Invoke-WebRequest -Uri ($script:LkBase + '/') -Method Post -Body $form -WebSession $session -UseBasicParsing -TimeoutSec 45 -Headers $headers
+    $response = Invoke-WebRequest -Uri ($script:LkBase + '/') -Method Post -Body $form -WebSession $session -UseBasicParsing -TimeoutSec 120 -Headers $headers
     $html = [string]$response.Content
     if ($html -match '(?i)auth_dialog_form') { throw 'LK_LOGIN_FAILED' }
     return $session
@@ -77,7 +77,7 @@ function Get-LkPage {
     $absolute = $Url
     if ($absolute.StartsWith('/')) { $absolute = $script:LkBase + $absolute }
     elseif ($absolute -notmatch '^https?://') { $absolute = $script:LkBase + '/' + $absolute }
-    $response = Invoke-WebRequest -Uri $absolute -Method Get -WebSession $Session -UseBasicParsing -TimeoutSec 45 -Headers $requestHeaders
+    $response = Invoke-WebRequest -Uri $absolute -Method Get -WebSession $Session -UseBasicParsing -TimeoutSec 120 -Headers $requestHeaders
     return [pscustomobject]@{ Url = $absolute; Html = [string]$response.Content }
 }
 
@@ -475,7 +475,7 @@ function Get-LkPlanData {
             student_id   = $sid
             study_group  = $group
         }
-        $response = Invoke-WebRequest -Uri ($script:LkBase + '/ajax/') -Method Post -Body $ajaxBody -WebSession $session -UseBasicParsing -TimeoutSec 60 -Headers $ajaxHeaders
+        $response = Invoke-WebRequest -Uri ($script:LkBase + '/ajax/') -Method Post -Body $ajaxBody -WebSession $session -UseBasicParsing -TimeoutSec 120 -Headers $ajaxHeaders
         $planHtml = [string]$response.Content
 
         if ($DebugDir) {
@@ -516,7 +516,7 @@ function Get-LkPlanData {
                     component  = 'profiles_timetable'
                     controller = 'widget_week'
                     week       = $nextWeek.Groups[1].Value
-                } -WebSession $session -UseBasicParsing -TimeoutSec 60 -Headers $ajaxWeekHeaders
+                } -WebSession $session -UseBasicParsing -TimeoutSec 120 -Headers $ajaxWeekHeaders
                 $timetable.next = @(Get-LkTimetableEvents -Html ([string]$weekResponse.Content))
             }
         } catch {
