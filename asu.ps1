@@ -70,7 +70,7 @@ $Base = 'https://portal.edu.asu.ru'
 $LoginUrl = "$Base/login/index.php"
 $MyUrl = "$Base/my/"
 $UserAgent = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36'
-$RequestTimeout = 45
+$RequestTimeout = 120
 $RequestHeaders = @{
     'User-Agent'      = $UserAgent
     'Accept-Language' = 'ru-RU,ru;q=0.9,en-US;q=0.8,en;q=0.7'
@@ -557,7 +557,7 @@ function Get-AsuAssignmentsFromIndex {
         if ($CourseNameMap.ContainsKey([string]$courseId)) { $courseName = [string]$CourseNameMap[[string]$courseId] }
         try {
             $url = "$Base/mod/assign/index.php?id=$courseId"
-            $response = Invoke-WebRequest -Uri $url -Method Get -WebSession $Session -UseBasicParsing -TimeoutSec 25 -Headers $RequestHeaders
+            $response = Invoke-WebRequest -Uri $url -Method Get -WebSession $Session -UseBasicParsing -TimeoutSec 60 -Headers $RequestHeaders
             $html = [string]$response.Content
         } catch {
             continue
