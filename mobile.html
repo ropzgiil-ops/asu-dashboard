@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <base href="/asu-dashboard/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0614">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%238b5cf6'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <title>АСУ • Мобильная версия</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cube-animations.css">
+  <link rel="stylesheet" href="design-system.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body class="asu-page mobile-page">
+  <div class="rotate-hint" aria-hidden="true">
+    <div><i>▯</i><strong>Поверните телефон вертикально</strong><span>Версия настроена только под портретный экран</span></div>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="orb orb-c"></div>
+    <div class="orb orb-d"></div>
+    <div class="grid-plane"></div>
+    <div class="beam"></div>
+    <div class="sparkles">
+      <i style="--x:8%;--y:18%;--d:0s;--s:3px"></i>
+      <i style="--x:22%;--y:74%;--d:1.4s;--s:2px"></i>
+      <i style="--x:37%;--y:12%;--d:2.8s;--s:4px"></i>
+      <i style="--x:54%;--y:86%;--d:.7s;--s:2px"></i>
+      <i style="--x:68%;--y:28%;--d:3.6s;--s:3px"></i>
+      <i style="--x:81%;--y:64%;--d:2.1s;--s:4px"></i>
+      <i style="--x:92%;--y:16%;--d:1.1s;--s:2px"></i>
+      <i style="--x:14%;--y:44%;--d:4.2s;--s:2px"></i>
+      <i style="--x:46%;--y:52%;--d:3.1s;--s:3px"></i>
+      <i style="--x:74%;--y:92%;--d:1.8s;--s:2px"></i>
+    </div>
+  </div>
+
+  <div class="aurora" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div id="toastHost" class="toast-host" aria-live="polite"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark"><span>А</span></div>
+        <div>
+          <div class="brand-name">ASU<span>.HOMEWORK</span></div>
+          <div class="brand-sub">задания, оценки и посещения портала</div>
+        </div>
+      </div>
+      <nav class="topnav" aria-label="Основная навигация">
+        <a class="nav-link active" href="mobile.html">АСУ</a>
+        <a class="nav-link" href="https://portal.edu.asu.ru" target="_blank" rel="noopener">Портал <span class="arrow">↗</span></a>
+        <a class="nav-link mobile-full-link" href="asu.html">Полная версия ↗</a>
+      </nav>
+      <div class="header-actions">
+        <button id="refreshBtn" class="glass-btn icon" type="button" title="Обновить данные">
+          <span class="refresh-icon">↻</span>
+        </button>
+        <div id="statusPill" class="status-pill"><span class="dot"></span><span id="statusText">Проверяю...</span></div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="panel side">
+        <section class="side-block">
+          <div class="side-title">СВОДКА АСУ</div>
+          <div class="stats stats-anim">
+            <div class="stat">
+              <div id="asuStatTodo" class="stat-value" data-count="0">0</div>
+              <div class="stat-label">не сделано</div>
+            </div>
+            <div class="stat">
+              <div id="asuStatDone" class="stat-value" data-count="0">0</div>
+              <div class="stat-label">сделано</div>
+            </div>
+            <div class="stat">
+              <div id="asuStatGrades" class="stat-value" data-count="0">0</div>
+              <div class="stat-label">оценки</div>
+            </div>
+            <div class="stat">
+              <div id="asuStatAttendance" class="stat-value" data-count="0">0</div>
+              <div class="stat-label">посещения</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="side-block">
+          <div class="side-title">ПОСЕЩАЕМОСТЬ</div>
+          <div id="sideAttendance" class="side-ring-wrap">
+            <div class="ring ring-sm" id="sideRing" style="--p: 0">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+                <circle class="ring-fill" cx="60" cy="60" r="52"></circle>
+              </svg>
+              <div class="ring-center"><span id="sideRingValue">—</span><small>%</small></div>
+            </div>
+            <p id="sideAttendanceHint" class="hint small">Жду данные ЛК</p>
+          </div>
+        </section>
+
+        <section class="side-block compact">
+          <div class="side-title">СЕЙЧАС ВАЖНО</div>
+          <div class="side-tasks" id="sideImportant"></div>
+        </section>
+
+        <section class="side-block compact mobile-secondary">
+          <div class="side-title">ГРУППА</div>
+          <div class="group-chip">2.510-2</div>
+          <p class="hint small">Показываю только вашу группу — в любой записи: 2.510-2, 25102, 2 510 2.</p>
+        </section>
+
+        <section class="side-block compact mobile-secondary">
+          <div class="side-title">ПОДСКАЗКА</div>
+          <p class="hint">Данные берутся из АСУ каждые 5 часов. Кнопка ↻ запускает обновление вручную.</p>
+          <p class="hint small hotkey-hint"><kbd>1</kbd>–<kbd>4</kbd> вкладки · <kbd>/</kbd> поиск · <kbd>R</kbd> обновить</p>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="hero panel reveal">
+          <div class="hero-copy">
+            <div class="eyebrow">АСУ / ПОРТАЛ / ДАННЫЕ</div>
+            <h1>АСУ <span class="dot-sep">•</span><br><span class="grad-text">Задания, оценки, посещения</span></h1>
+            <p>Только данные портала: <b>задания</b> со сроками, <b>оценки</b> из ведомостей, <b>посещения</b> и уведомления. Всё — для группы <b>2.510-2</b>.</p>
+            <div class="hero-actions">
+              <a class="ghost-btn" href="https://portal.edu.asu.ru" target="_blank" rel="noopener">Открыть портал ↗</a>
+              <a class="ghost-btn" href="asu.html">Полная версия ↗</a>
+              <span id="lastSync" class="sync-label">синхронизация…</span>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="cube" id="heroCube">
+              <div class="face front"><span>АСУ</span></div>
+              <div class="face back"><span>ДЗ</span></div>
+              <div class="face right"><span>25102</span></div>
+              <div class="face left"><span>ОЦЕНКИ</span></div>
+              <div class="face top"><span id="cubeTop">✦</span></div>
+              <div class="face bottom"><span id="cubeBottom">✦</span></div>
+            </div>
+            <div class="halo"></div>
+          </div>
+        </div>
+
+        <div id="errorBanner" class="error-banner hidden"></div>
+
+        <div class="section-head">
+          <div>
+            <div class="eyebrow small">ПОРТАЛ / СПИСОК</div>
+            <h2>Данные портала</h2>
+          </div>
+          <span id="asuMatchedLabel" class="count-badge">0 заданий</span>
+        </div>
+
+        <div id="urgentStrip" class="urgent-strip hidden" role="status"></div>
+
+        <div class="asu-tabs" role="tablist" aria-label="Разделы АСУ">
+          <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+          <button id="asuTabAssignments" class="asu-tab active" type="button" role="tab" aria-selected="true" data-tab="assignments">Задания <span id="asuTodoBadge" class="count-mini">0</span></button>
+          <button id="asuTabGrades" class="asu-tab" type="button" role="tab" aria-selected="false" data-tab="grades">Оценки <span id="asuGradeBadge" class="count-mini">0</span></button>
+          <button id="asuTabAbsences" class="asu-tab" type="button" role="tab" aria-selected="false" data-tab="attendance">Посещения <span id="asuAttendanceBadge" class="count-mini">0</span></button>
+          <button id="asuTabSchedule" class="asu-tab" type="button" role="tab" aria-selected="false" data-tab="schedule">Расписание <span id="asuScheduleBadge" class="count-mini">0</span></button>
+          <button id="asuTabNotifications" class="asu-tab" type="button" role="tab" aria-selected="false" data-tab="notifications">Уведомления <span id="asuNotificationCount" class="count-mini">0</span></button>
+        </div>
+
+        <section id="asuAssignmentsPanel" class="asu-panel tab-panel active" role="tabpanel">
+          <div class="asu-toolbar">
+            <label class="search-box">
+              <span class="search-icon">⌕</span>
+              <input id="assignmentSearch" type="search" placeholder="Поиск по заданиям и предметам…" autocomplete="off">
+            </label>
+            <div class="filter-chips" id="assignmentFilters">
+              <button class="chip active" type="button" data-filter="all">Все</button>
+              <button class="chip" type="button" data-filter="open">Не сдано</button>
+              <button class="chip" type="button" data-filter="closed">Закрыто</button>
+              <button class="chip" type="button" data-filter="done">Сдано</button>
+            </div>
+          </div>
+
+          <div class="asu-group">
+            <div class="asu-group-title">НЕ СДЕЛАНО <span id="asuTodoCount" class="count-mini">0</span></div>
+            <div id="asuTodoList" class="asu-list"></div>
+          </div>
+          <div class="asu-group">
+            <div class="asu-group-title">СДЕЛАНО / НА ПРОВЕРКЕ <span id="asuDoneCount" class="count-mini">0</span></div>
+            <div id="asuDoneList" class="asu-list"></div>
+          </div>
+        </section>
+
+        <section id="asuGradesPanel" class="asu-panel tab-panel" role="tabpanel">
+          <div id="gradeSemesterTabs" class="semester-tabs" role="tablist" aria-label="Семестры"></div>
+          <div id="gradeSemesterStats" class="semester-stats"></div>
+          <p class="hint panel-hint">Оценки из ведомостей ваших курсов. Нажмите на карточку, чтобы раскрыть все элементы оценивания.</p>
+          <div id="asuGradeSummary" class="count-badge">предметов: 0</div>
+          <div id="asuGradeList" class="grade-grid"></div>
+        </section>
+
+        <section id="asuAbsencesPanel" class="asu-panel tab-panel" role="tabpanel">
+          <p class="hint panel-hint">Посещаемость из личного кабинета. «Не отмечено» — нейтральная отметка, не пропуск.</p>
+          <div id="asuAttendanceHero" class="attendance-hero"></div>
+          <div id="asuAbsenceList" class="attendance-list"></div>
+          <div id="asuAbsenceSummary" class="count-badge">записей посещаемости: 0</div>
+        </section>
+
+        <section id="asuSchedulePanel" class="asu-panel tab-panel" role="tabpanel">
+          <div id="scheduleWeekTabs" class="semester-tabs" role="tablist" aria-label="Недели"></div>
+          <p class="hint panel-hint">Расписание из личного кабинета — «Моё расписание». Обновляется вместе с остальными данными.</p>
+          <div id="asuScheduleList" class="schedule-list"></div>
+        </section>
+
+        <section id="asuNotificationsPanel" class="asu-panel tab-panel" role="tabpanel">
+          <div class="asu-toolbar notif-toolbar">
+            <div class="filter-chips" id="notificationFilters">
+              <button class="chip active" type="button" data-nfilter="all">Все</button>
+              <button class="chip" type="button" data-nfilter="deadline">Дедлайны</button>
+              <button class="chip" type="button" data-nfilter="grade">Оценки</button>
+              <button class="chip" type="button" data-nfilter="other">Прочее</button>
+            </div>
+            <div id="notificationDayTabs" class="day-tabs"></div>
+          </div>
+          <div id="asuNotificationsList" class="asu-abs-list"></div>
+        </section>
+      </section>
+    </main>
+
+    <nav class="mobile-nav" aria-label="Быстрая навигация">
+      <button class="mobile-tab active" type="button" data-tab="assignments"><span>📋</span>Задания</button>
+      <button class="mobile-tab" type="button" data-tab="grades"><span>🎓</span>Оценки</button>
+      <button class="mobile-tab" type="button" data-tab="attendance"><span>📅</span>Посещения</button>
+      <button class="mobile-tab" type="button" data-tab="schedule"><span>🗓️</span>Расписание</button>
+      <button class="mobile-tab" type="button" data-tab="notifications"><span>🔔</span>Уведомления</button>
+    </nav>
+  </div>
+
+  <template id="asuAssignmentTemplate">
+    <article class="asu-card reveal-item">
+      <div class="card-glow"></div>
+      <div class="card-head">
+        <span class="kind-chip"></span>
+        <span class="state-badge"></span>
+      </div>
+      <h3 class="task-title"></h3>
+      <div class="msg-subject"></div>
+      <div class="msg-meta">
+        <span class="course-tag"></span>
+        <span class="deadline-badge"></span>
+      </div>
+      <div class="deadline-date"></div>
+      <p class="msg-snippet"></p>
+      <div class="card-actions">
+        <a class="open-btn" target="_blank" rel="noopener">Открыть на портале ↗</a>
+        <span class="asu-submit-hint"></span>
+        <span class="asu-other-tag hidden"></span>
+      </div>
+    </article>
+  </template>
+
+  <template id="asuGradeTemplate">
+    <article class="asu-card grade-card reveal-item">
+      <div class="card-glow"></div>
+      <button class="grade-head" type="button" aria-expanded="false">
+        <div class="grade-left">
+          <span class="kind-chip">Предмет</span>
+          <h3 class="task-title"></h3>
+          <div class="msg-subject"></div>
+        </div>
+        <div class="grade-right">
+          <div class="ring ring-md">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fill" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="ring-center"><span class="ring-value">—</span><small>%</small></div>
+          </div>
+          <div class="grade-score">
+            <span class="grade-number">—</span>
+            <span class="grade-range"></span>
+          </div>
+        </div>
+      </button>
+      <div class="grade-meta">
+        <span class="place-chip"></span>
+        <div class="category-chips"></div>
+      </div>
+      <div class="grade-body">
+        <div class="grade-items"></div>
+        <a class="open-btn grade-link" target="_blank" rel="noopener">Открыть ведомость ↗</a>
+      </div>
+    </article>
+  </template>
+
+  <template id="asuAttendanceTemplate">
+    <div class="attendance-row reveal-item">
+      <div class="attendance-row-head">
+        <span class="asu-abs-course"></span>
+        <span class="attendance-percent"></span>
+      </div>
+      <div class="bar"><span class="bar-fill"></span></div>
+      <div class="attendance-row-meta">
+        <span class="asu-abs-date"></span>
+        <span class="asu-abs-status"></span>
+      </div>
+      <p class="asu-abs-desc"></p>
+      <div class="card-actions">
+        <a class="open-btn" target="_blank" rel="noopener">Открыть ↗</a>
+      </div>
+    </div>
+  </template>
+
+  <template id="asuNotificationTemplate">
+    <article class="asu-notif reveal-item">
+      <div class="asu-notif-top">
+        <span class="kind-chip"></span>
+        <span class="asu-notif-subject"></span>
+        <span class="asu-notif-time"></span>
+      </div>
+      <div class="msg-meta">
+        <span class="course-tag"></span>
+      </div>
+      <div class="card-actions">
+        <a class="open-btn" target="_blank" rel="noopener">Открыть ↗</a>
+      </div>
+    </article>
+  </template>
+
+  <script src="crypto.js"></script>
+  <script src="design-apply.js"></script>
+  <script src="cube-animations.js"></script>
+  <script src="asu.js"></script>
+</body>
+</html>
